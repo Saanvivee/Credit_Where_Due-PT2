@@ -20,6 +20,8 @@ const MSMEDataSchema = z
     creditHistory: z.enum(["excellent", "good", "fair", "poor"]).optional().nullable(),
     existingLoans: z.number().int().nonnegative().optional().nullable(),
     repaymentHistory: z.enum(["on-time", "delayed", "default"]).optional().nullable(),
+    loanAmount: z.number().positive("Loan amount must be positive").optional().nullable(),
+    loanPurpose: z.string().min(10, "Loan purpose must be at least 10 characters").optional().nullable(),
   })
   .strict();
 
