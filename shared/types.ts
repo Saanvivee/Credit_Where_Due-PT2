@@ -13,6 +13,8 @@ export interface MSMEData {
   creditHistory?: "excellent" | "good" | "fair" | "poor";
   existingLoans?: number;
   repaymentHistory?: "on-time" | "delayed" | "default";
+  loanAmount?: number;
+  loanPurpose?: string;
 }
 
 export interface CreditAssessment {
