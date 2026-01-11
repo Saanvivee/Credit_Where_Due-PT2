@@ -537,6 +537,28 @@ function MSMEAssessmentView({ assessment, formData }: MSMEAssessmentViewProps) {
             </CardContent>
           </Card>
 
+          {formData.loanAmount || formData.loanPurpose ? (
+            <Card>
+              <CardHeader className="pb-3">
+                <CardTitle className="text-base">Loan Requirements</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                {formData.loanAmount && (
+                  <div className="space-y-2">
+                    <p className="text-xs text-muted-foreground">Requested Loan Amount</p>
+                    <p className="font-semibold text-sm">₹{formData.loanAmount.toLocaleString()}</p>
+                  </div>
+                )}
+                {formData.loanPurpose && (
+                  <div className="space-y-2">
+                    <p className="text-xs text-muted-foreground">Purpose of Loan</p>
+                    <p className="font-semibold text-sm text-foreground">{formData.loanPurpose}</p>
+                  </div>
+                )}
+              </CardContent>
+            </Card>
+          ) : null}
+
           <Alert className="bg-info/10 border-info/30">
             <AlertCircle className="h-4 w-4 text-info" />
             <AlertDescription className="text-xs">Your assessment is valid for 6 months. Update your data to get a fresh score.</AlertDescription>
