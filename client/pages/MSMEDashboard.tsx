@@ -360,6 +360,27 @@ export default function MSMEDashboard() {
                       </div>
                     </div>
 
+                    {/* Document Uploads */}
+                    <div className="space-y-4">
+                      <h3 className="font-semibold text-sm">Document Uploads (Optional)</h3>
+                      <div className="space-y-3">
+                        <div>
+                          <Label className="text-sm font-medium mb-3 block">
+                            Bank Statement
+                          </Label>
+                          <FileUpload
+                            onFileSelect={handleBankStatementUpload}
+                            uploadedFile={formData.bankStatementFile}
+                            acceptedFormats={[".pdf", ".jpg", ".jpeg", ".png"]}
+                            maxSizeInMB={5}
+                          />
+                          <p className="text-xs text-muted-foreground mt-2">
+                            Upload your latest 3-6 months bank statement (PDF or image). This helps verify your cash flow and transaction history.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+
                     {/* Optional Info */}
                     <div className="space-y-4">
                       <h3 className="font-semibold text-sm">Additional Information (Optional)</h3>
