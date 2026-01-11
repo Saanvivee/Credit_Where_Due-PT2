@@ -15,6 +15,11 @@ export interface MSMEData {
   repaymentHistory?: "on-time" | "delayed" | "default";
   loanAmount?: number;
   loanPurpose?: string;
+  bankStatementFile?: {
+    name: string;
+    size: number;
+    uploadedAt: string;
+  };
 }
 
 export interface CreditAssessment {
