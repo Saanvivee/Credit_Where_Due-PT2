@@ -103,6 +103,24 @@ export default function MSMEDashboard() {
     }
   };
 
+  const handleBankStatementUpload = (file: File | null) => {
+    if (file) {
+      setFormData((prev) => ({
+        ...prev,
+        bankStatementFile: {
+          name: file.name,
+          size: file.size,
+          uploadedAt: new Date().toISOString(),
+        },
+      }));
+    } else {
+      setFormData((prev) => ({
+        ...prev,
+        bankStatementFile: undefined,
+      }));
+    }
+  };
+
   const validation = validateMSMEData(formData);
   const completionPercentage = validation.completionPercentage;
 
