@@ -1,0 +1,580 @@
+import { useMemo } from "react";
+import { useNavigate } from "react-router-dom";
+import { useRole } from "@/hooks/useRole";
+import { Layout } from "@/components/Layout";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Badge } from "@/components/ui/badge";
+import { BarChart3, TrendingDown, MapPin, Target, AlertTriangle, Download } from "lucide-react";
+import { generateCreditAssessment, generateAggregatedInsights } from "@/services/ai";
+import type { CreditAssessment, MSMEData, AggregatedInsight } from "@shared/types";
+
+// Mock MSME data for demo purposes
+const MOCK_MSMES: Array<{ data: Partial<MSMEData>; assessment: CreditAssessment }> = [
+  {
+    data: {
+      businessName: "TechStart Solutions",
+      businessType: "Technology",
+      annualRevenue: 8000000,
+      yearsInBusiness: 4,
+      employeeCount: 12,
+      businessAddress: "Bangalore, Karnataka",
+      creditHistory: "excellent",
+      repaymentHistory: "on-time",
+      existingLoans: 1,
+    },
+    assessment: {} as CreditAssessment,
+  },
+  {
+    data: {
+      businessName: "Green Manufacturing Ltd",
+      businessType: "Manufacturing",
+      annualRevenue: 15000000,
+      yearsInBusiness: 8,
+      employeeCount: 45,
+      businessAddress: "Pune, Maharashtra",
+      creditHistory: "good",
+      repaymentHistory: "on-time",
+      existingLoans: 2,
+    },
+    assessment: {} as CreditAssessment,
+  },
+  {
+    data: {
+      businessName: "Retail Hub Co",
+      businessType: "Retail",
+      annualRevenue: 5000000,
+      yearsInBusiness: 3,
+      employeeCount: 8,
+      businessAddress: "Delhi, Delhi",
+      creditHistory: "fair",
+      repaymentHistory: "delayed",
+      existingLoans: 1,
+    },
+    assessment: {} as CreditAssessment,
+  },
+  {
+    data: {
+      businessName: "Agricultural Exports Inc",
+      businessType: "Agriculture",
+      annualRevenue: 12000000,
+      yearsInBusiness: 6,
+      employeeCount: 25,
+      businessAddress: "Ludhiana, Punjab",
+      creditHistory: "good",
+      repaymentHistory: "on-time",
+      existingLoans: 0,
+    },
+    assessment: {} as CreditAssessment,
+  },
+  {
+    data: {
+      businessName: "Service Providers Ltd",
+      businessType: "Services",
+      annualRevenue: 3500000,
+      yearsInBusiness: 2,
+      employeeCount: 5,
+      businessAddress: "Mumbai, Maharashtra",
+      creditHistory: "fair",
+      repaymentHistory: "on-time",
+      existingLoans: 0,
+    },
+    assessment: {} as CreditAssessment,
+  },
+  {
+    data: {
+      businessName: "Healthcare Solutions",
+      businessType: "Healthcare",
+      annualRevenue: 9000000,
+      yearsInBusiness: 5,
+      employeeCount: 18,
+      businessAddress: "Hyderabad, Telangana",
+      creditHistory: "excellent",
+      repaymentHistory: "on-time",
+      existingLoans: 1,
+    },
+    assessment: {} as CreditAssessment,
+  },
+];
+
+// Generate assessments for mock data
+const MSMES_WITH_ASSESSMENTS = MOCK_MSMES.map((item) => ({
+  ...item,
+  assessment: generateCreditAssessment(item.data),
+}));
+
+const AGGREGATED_INSIGHTS = generateAggregatedInsights(
+  MSMES_WITH_ASSESSMENTS.map((m) => m.assessment),
+  MSMES_WITH_ASSESSMENTS.map((m) => m.data)
+);
+
+export default function PolicyMakerDashboard() {
+  const { role } = useRole();
+  const navigate = useNavigate();
+
+  // Redirect if not policymaker
+  if (role && role !== "policymaker") {
+    navigate("/");
+  }
+
+  return (
+    <Layout>
+      <div className="space-y-6">
+        {/* Header */}
+        <div className="space-y-2">
+          <h1 className="text-3xl md:text-4xl font-bold">🏛️ Government Policy Dashboard</h1>
+          <p className="text-muted-foreground">
+            Aggregated, anonymized insights for MSME health, credit gaps, and policy interventions
+          </p>
+        </div>
+
+        {/* Privacy Alert */}
+        <Alert className="bg-info/10 border-info/30">
+          <AlertTriangle className="h-4 w-4 text-info" />
+          <AlertDescription className="text-sm">
+            All data shown is aggregated and anonymized. Individual MSME data is not visible to maintain privacy and confidentiality.
+          </AlertDescription>
+        </Alert>
+
+        {/* High-Level Stats */}
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+          <Card>
+            <CardHeader className="pb-3">
+              <CardTitle className="text-sm font-medium text-muted-foreground">Total MSMEs Assessed</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="text-3xl font-bold">{AGGREGATED_INSIGHTS.totalMSMEs}</div>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader className="pb-3">
+              <CardTitle className="text-sm font-medium text-muted-foreground">Average Credit Score</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="text-3xl font-bold text-primary">{AGGREGATED_INSIGHTS.averageCreditScore}</div>
+              <p className="text-xs text-muted-foreground mt-1">Out of 900</p>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader className="pb-3">
+              <CardTitle className="text-sm font-medium text-muted-foreground">Credit Gaps</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="text-3xl font-bold text-warning">{AGGREGATED_INSIGHTS.creditGaps.length}</div>
+              <p className="text-xs text-muted-foreground mt-1">Sectors with gaps</p>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader className="pb-3">
+              <CardTitle className="text-sm font-medium text-muted-foreground">Recommended Schemes</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="text-3xl font-bold text-accent">{AGGREGATED_INSIGHTS.recommendedSchemes.length}</div>
+              <p className="text-xs text-muted-foreground mt-1">Active schemes</p>
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Main Content Tabs */}
+        <Tabs defaultValue="overview" className="w-full">
+          <TabsList className="grid w-full grid-cols-4">
+            <TabsTrigger value="overview">Overview</TabsTrigger>
+            <TabsTrigger value="gaps">Credit Gaps</TabsTrigger>
+            <TabsTrigger value="schemes">Schemes</TabsTrigger>
+            <TabsTrigger value="insights">Insights</TabsTrigger>
+          </TabsList>
+
+          {/* Overview Tab */}
+          <TabsContent value="overview" className="space-y-6 mt-6">
+            <OverviewSection insights={AGGREGATED_INSIGHTS} />
+          </TabsContent>
+
+          {/* Credit Gaps Tab */}
+          <TabsContent value="gaps" className="space-y-6 mt-6">
+            <CreditGapsSection insights={AGGREGATED_INSIGHTS} />
+          </TabsContent>
+
+          {/* Schemes Tab */}
+          <TabsContent value="schemes" className="space-y-6 mt-6">
+            <SchemesSection insights={AGGREGATED_INSIGHTS} />
+          </TabsContent>
+
+          {/* Insights Tab */}
+          <TabsContent value="insights" className="space-y-6 mt-6">
+            <InsightsSection insights={AGGREGATED_INSIGHTS} />
+          </TabsContent>
+        </Tabs>
+
+        {/* Export Section */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-base flex items-center gap-2">
+              <Download className="h-4 w-4" />
+              Report Generation
+            </CardTitle>
+            <CardDescription>Download aggregated reports for policy planning</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="flex flex-col sm:flex-row gap-3">
+              <Button variant="outline" className="flex-1">
+                Download Executive Summary
+              </Button>
+              <Button variant="outline" className="flex-1">
+                Download Detailed Analytics
+              </Button>
+              <Button variant="outline" className="flex-1">
+                Download Scheme Recommendations
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+    </Layout>
+  );
+}
+
+interface OverviewSectionProps {
+  insights: AggregatedInsight;
+}
+
+function OverviewSection({ insights }: OverviewSectionProps) {
+  return (
+    <div className="space-y-6">
+      {/* Risk Distribution */}
+      <Card>
+        <CardHeader>
+          <CardTitle>Risk Distribution</CardTitle>
+          <CardDescription>Breakdown of MSMEs by credit risk level</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-3">
+            {[
+              { label: "Very Low Risk", value: insights.distributionByRisk["very-low"], color: "bg-success" },
+              { label: "Low Risk", value: insights.distributionByRisk["low"], color: "bg-accent" },
+              { label: "Medium Risk", value: insights.distributionByRisk["medium"], color: "bg-warning" },
+              { label: "High Risk", value: insights.distributionByRisk["high"], color: "bg-orange-500" },
+              { label: "Very High Risk", value: insights.distributionByRisk["very-high"], color: "bg-destructive" },
+            ].map((item) => (
+              <div key={item.label}>
+                <div className="flex justify-between mb-1">
+                  <span className="text-sm font-medium">{item.label}</span>
+                  <span className="text-sm font-bold">{item.value}</span>
+                </div>
+                <div className="w-full bg-secondary/20 rounded-full h-2">
+                  <div
+                    className={`${item.color} h-2 rounded-full transition-all`}
+                    style={{ width: `${(item.value / insights.totalMSMEs) * 100}%` }}
+                  ></div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Sector Distribution */}
+      <Card>
+        <CardHeader>
+          <CardTitle>Sector Distribution</CardTitle>
+          <CardDescription>MSMEs by industry sector</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-3">
+            {Object.entries(insights.distributionBySector)
+              .sort((a, b) => b[1] - a[1])
+              .map(([sector, count]) => (
+                <div key={sector}>
+                  <div className="flex justify-between mb-1">
+                    <span className="text-sm font-medium">{sector}</span>
+                    <span className="text-sm font-bold">{count} MSMEs</span>
+                  </div>
+                  <div className="w-full bg-secondary/20 rounded-full h-2">
+                    <div
+                      className="bg-primary h-2 rounded-full transition-all"
+                      style={{ width: `${(count / insights.totalMSMEs) * 100}%` }}
+                    ></div>
+                  </div>
+                </div>
+              ))}
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* District Distribution */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <MapPin className="h-4 w-4" />
+            Geographic Distribution
+          </CardTitle>
+          <CardDescription>MSMEs by district/region</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-3">
+            {Object.entries(insights.distributionByDistrict)
+              .sort((a, b) => b[1] - a[1])
+              .map(([district, count]) => (
+                <div key={district}>
+                  <div className="flex justify-between mb-1">
+                    <span className="text-sm font-medium">{district}</span>
+                    <span className="text-sm font-bold">{count} MSMEs</span>
+                  </div>
+                  <div className="w-full bg-secondary/20 rounded-full h-2">
+                    <div
+                      className="bg-accent h-2 rounded-full transition-all"
+                      style={{ width: `${(count / insights.totalMSMEs) * 100}%` }}
+                    ></div>
+                  </div>
+                </div>
+              ))}
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
+
+interface CreditGapsSectionProps {
+  insights: AggregatedInsight;
+}
+
+function CreditGapsSection({ insights }: CreditGapsSectionProps) {
+  return (
+    <div className="space-y-6">
+      <Alert>
+        <TrendingDown className="h-4 w-4" />
+        <AlertDescription>
+          Credit gaps represent sectors where the average credit score is significantly below the target (600). These sectors require targeted policy interventions and support schemes.
+        </AlertDescription>
+      </Alert>
+
+      <div className="space-y-4">
+        {insights.creditGaps.map((gap) => (
+          <Card key={gap.sector}>
+            <CardContent className="pt-6">
+              <div className="flex items-center justify-between mb-4">
+                <div>
+                  <h3 className="font-semibold text-lg">{gap.sector}</h3>
+                  <p className="text-sm text-muted-foreground">Estimated credit gap</p>
+                </div>
+                <div className="text-right">
+                  <div className="text-2xl font-bold text-warning">{gap.gap.toFixed(0)}</div>
+                  <p className="text-xs text-muted-foreground">points below target</p>
+                </div>
+              </div>
+
+              <div className="w-full bg-secondary/20 rounded-full h-3">
+                <div
+                  className="bg-warning h-3 rounded-full transition-all"
+                  style={{ width: `${Math.min((gap.gap / 200) * 100, 100)}%` }}
+                ></div>
+              </div>
+
+              <div className="mt-4 p-3 bg-warning/5 border border-warning/20 rounded-lg">
+                <p className="text-sm font-medium mb-2">Recommended Actions:</p>
+                <ul className="text-xs text-muted-foreground space-y-1">
+                  <li>• Develop targeted training programs for {gap.sector.toLowerCase()} MSMEs</li>
+                  <li>• Increase subsidy eligibility for this sector</li>
+                  <li>• Partner with lenders to offer sector-specific schemes</li>
+                </ul>
+              </div>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+interface SchemesSectionProps {
+  insights: AggregatedInsight;
+}
+
+function SchemesSection({ insights }: SchemesSectionProps) {
+  return (
+    <div className="space-y-6">
+      <Alert>
+        <Target className="h-4 w-4" />
+        <AlertDescription>
+          These schemes are AI-recommended based on current MSME profile and credit analysis across all sectors.
+        </AlertDescription>
+      </Alert>
+
+      <div className="space-y-4">
+        {insights.recommendedSchemes.map((scheme) => (
+          <Card key={scheme.id}>
+            <CardHeader>
+              <div className="flex justify-between items-start">
+                <div>
+                  <CardTitle className="text-lg">{scheme.name}</CardTitle>
+                  <CardDescription>{scheme.description}</CardDescription>
+                </div>
+                <Badge variant="secondary">{scheme.interestRate}% interest</Badge>
+              </div>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              {/* Loan Details */}
+              <div className="grid grid-cols-3 gap-3">
+                <div className="p-3 bg-primary/5 rounded-lg">
+                  <p className="text-xs text-muted-foreground mb-1">Max Loan Amount</p>
+                  <p className="font-bold text-primary">₹{(scheme.maxLoanAmount / 1000000).toFixed(1)}M</p>
+                </div>
+                <div className="p-3 bg-primary/5 rounded-lg">
+                  <p className="text-xs text-muted-foreground mb-1">Tenure</p>
+                  <p className="font-bold text-primary">{scheme.tenure} months</p>
+                </div>
+                <div className="p-3 bg-primary/5 rounded-lg">
+                  <p className="text-xs text-muted-foreground mb-1">Interest Rate</p>
+                  <p className="font-bold text-primary">{scheme.interestRate}% p.a.</p>
+                </div>
+              </div>
+
+              {/* Eligibility */}
+              <div>
+                <p className="text-sm font-semibold mb-2">Eligibility Criteria:</p>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+                  {scheme.eligibilityCriteria.map((criterion, idx) => (
+                    <div key={idx} className="flex gap-2 text-sm">
+                      <span className="text-primary">✓</span>
+                      <span>{criterion}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Target MSMEs */}
+              <div>
+                <p className="text-sm font-semibold mb-2">Target Sectors:</p>
+                <div className="flex flex-wrap gap-2">
+                  {scheme.targetMSMETypes.map((type, idx) => (
+                    <Badge key={idx} variant="outline">
+                      {type}
+                    </Badge>
+                  ))}
+                </div>
+              </div>
+
+              {/* Action Button */}
+              <Button className="w-full mt-2">View Scheme Details</Button>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+interface InsightsSectionProps {
+  insights: AggregatedInsight;
+}
+
+function InsightsSection({ insights }: InsightsSectionProps) {
+  const allMSMEs = MSMES_WITH_ASSESSMENTS;
+
+  const highRiskCount = insights.distributionByRisk["high"] + insights.distributionByRisk["very-high"];
+  const lowRiskCount = insights.distributionByRisk["very-low"] + insights.distributionByRisk["low"];
+
+  return (
+    <div className="space-y-6">
+      <Alert>
+        <BarChart3 className="h-4 w-4" />
+        <AlertDescription>
+          Key insights derived from aggregated MSME assessment data for strategic policy making and resource allocation.
+        </AlertDescription>
+      </Alert>
+
+      <div className="space-y-4">
+        <Card>
+          <CardHeader>
+            <CardTitle>Key Findings</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-3">
+            <div className="flex gap-3 p-3 bg-success/5 border border-success/20 rounded-lg">
+              <span className="text-success text-xl">✓</span>
+              <div className="text-sm">
+                <p className="font-semibold">Strong Performers: {lowRiskCount} MSMEs</p>
+                <p className="text-muted-foreground">({((lowRiskCount / insights.totalMSMEs) * 100).toFixed(1)}% of ecosystem)</p>
+              </div>
+            </div>
+
+            <div className="flex gap-3 p-3 bg-warning/5 border border-warning/20 rounded-lg">
+              <span className="text-warning text-xl">⚠</span>
+              <div className="text-sm">
+                <p className="font-semibold">At-Risk MSMEs: {highRiskCount}</p>
+                <p className="text-muted-foreground">({((highRiskCount / insights.totalMSMEs) * 100).toFixed(1)}% of ecosystem)</p>
+              </div>
+            </div>
+
+            <div className="flex gap-3 p-3 bg-info/5 border border-info/20 rounded-lg">
+              <span className="text-info text-xl">ℹ</span>
+              <div className="text-sm">
+                <p className="font-semibold">Average Credit Score: {insights.averageCreditScore}</p>
+                <p className="text-muted-foreground">Target is 600 for healthy ecosystem</p>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Policy Recommendations</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-3">
+            <div className="space-y-2">
+              <p className="font-semibold text-sm">Based on current MSME health metrics:</p>
+              <ul className="space-y-2 text-sm text-muted-foreground">
+                <li className="flex gap-2">
+                  <span className="text-primary flex-shrink-0">→</span>
+                  <span>Increase government-backed subsidy programs to strengthen credit profile of at-risk MSMEs</span>
+                </li>
+                <li className="flex gap-2">
+                  <span className="text-primary flex-shrink-0">→</span>
+                  <span>Launch targeted training for sectors with identified credit gaps ({insights.creditGaps[0]?.sector})</span>
+                </li>
+                <li className="flex gap-2">
+                  <span className="text-primary flex-shrink-0">→</span>
+                  <span>Incentivize lenders to partner on schemes targeting medium-risk MSMEs</span>
+                </li>
+                <li className="flex gap-2">
+                  <span className="text-primary flex-shrink-0">→</span>
+                  <span>Focus infrastructure development in underserving geographic regions</span>
+                </li>
+              </ul>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Ecosystem Health Score</CardTitle>
+            <CardDescription>Overall assessment of MSME credit ecosystem</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-4">
+              <div>
+                <div className="flex justify-between mb-2">
+                  <span className="text-sm font-medium">Overall Health</span>
+                  <span className="text-sm font-bold">{Math.round((insights.averageCreditScore / 900) * 100)}%</span>
+                </div>
+                <div className="w-full bg-secondary/20 rounded-full h-3">
+                  <div
+                    className="bg-primary h-3 rounded-full transition-all"
+                    style={{ width: `${(insights.averageCreditScore / 900) * 100}%` }}
+                  ></div>
+                </div>
+              </div>
+              <p className="text-sm text-muted-foreground">
+                The ecosystem is performing at {Math.round((insights.averageCreditScore / 900) * 100)}% of optimal health. Continue monitoring and refining policies to improve MSME credit access.
+              </p>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  );
+}
