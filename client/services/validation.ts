@@ -22,6 +22,14 @@ const MSMEDataSchema = z
     repaymentHistory: z.enum(["on-time", "delayed", "default"]).optional().nullable(),
     loanAmount: z.number().positive("Loan amount must be positive").optional().nullable(),
     loanPurpose: z.string().min(10, "Loan purpose must be at least 10 characters").optional().nullable(),
+    bankStatementFile: z
+      .object({
+        name: z.string(),
+        size: z.number(),
+        uploadedAt: z.string(),
+      })
+      .optional()
+      .nullable(),
   })
   .strict();
 
