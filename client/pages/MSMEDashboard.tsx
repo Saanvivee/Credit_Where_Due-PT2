@@ -598,6 +598,25 @@ function MSMEAssessmentView({ assessment, formData }: MSMEAssessmentViewProps) {
             </Card>
           ) : null}
 
+          {formData.bankStatementFile ? (
+            <Card>
+              <CardHeader className="pb-3">
+                <CardTitle className="text-base">Supporting Documents</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                <div className="space-y-2">
+                  <p className="text-xs text-muted-foreground">Bank Statement</p>
+                  <div className="flex items-center gap-2 p-2 bg-success/5 border border-success/20 rounded">
+                    <div className="h-6 w-6 rounded bg-success/20 flex items-center justify-center text-success text-xs flex-shrink-0">
+                      ✓
+                    </div>
+                    <span className="text-sm font-semibold truncate">{formData.bankStatementFile.name}</span>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          ) : null}
+
           <Alert className="bg-info/10 border-info/30">
             <AlertCircle className="h-4 w-4 text-info" />
             <AlertDescription className="text-xs">Your assessment is valid for 6 months. Update your data to get a fresh score.</AlertDescription>
