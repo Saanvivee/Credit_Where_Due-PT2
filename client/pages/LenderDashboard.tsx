@@ -1,0 +1,500 @@
+import { useState, useMemo } from "react";
+import { useNavigate } from "react-router-dom";
+import { useRole } from "@/hooks/useRole";
+import { Layout } from "@/components/Layout";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Badge } from "@/components/ui/badge";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Search, TrendingUp, Filter, CheckCircle2, AlertCircle, XCircle } from "lucide-react";
+import { generateCreditAssessment } from "@/services/ai";
+import type { CreditAssessment, MSMEData } from "@shared/types";
+
+// Mock MSME data for demo purposes
+const MOCK_MSMES: Array<{ data: Partial<MSMEData>; assessment: CreditAssessment }> = [
+  {
+    data: {
+      businessName: "TechStart Solutions",
+      businessType: "Technology",
+      annualRevenue: 8000000,
+      yearsInBusiness: 4,
+      employeeCount: 12,
+      businessAddress: "Bangalore, Karnataka",
+      creditHistory: "excellent",
+      repaymentHistory: "on-time",
+      existingLoans: 1,
+    },
+    assessment: {} as CreditAssessment,
+  },
+  {
+    data: {
+      businessName: "Green Manufacturing Ltd",
+      businessType: "Manufacturing",
+      annualRevenue: 15000000,
+      yearsInBusiness: 8,
+      employeeCount: 45,
+      businessAddress: "Pune, Maharashtra",
+      creditHistory: "good",
+      repaymentHistory: "on-time",
+      existingLoans: 2,
+    },
+    assessment: {} as CreditAssessment,
+  },
+  {
+    data: {
+      businessName: "Retail Hub Co",
+      businessType: "Retail",
+      annualRevenue: 5000000,
+      yearsInBusiness: 3,
+      employeeCount: 8,
+      businessAddress: "Delhi, Delhi",
+      creditHistory: "fair",
+      repaymentHistory: "delayed",
+      existingLoans: 1,
+    },
+    assessment: {} as CreditAssessment,
+  },
+  {
+    data: {
+      businessName: "Agricultural Exports Inc",
+      businessType: "Agriculture",
+      annualRevenue: 12000000,
+      yearsInBusiness: 6,
+      employeeCount: 25,
+      businessAddress: "Ludhiana, Punjab",
+      creditHistory: "good",
+      repaymentHistory: "on-time",
+      existingLoans: 0,
+    },
+    assessment: {} as CreditAssessment,
+  },
+  {
+    data: {
+      businessName: "Service Providers Ltd",
+      businessType: "Services",
+      annualRevenue: 3500000,
+      yearsInBusiness: 2,
+      employeeCount: 5,
+      businessAddress: "Mumbai, Maharashtra",
+      creditHistory: "fair",
+      repaymentHistory: "on-time",
+      existingLoans: 0,
+    },
+    assessment: {} as CreditAssessment,
+  },
+];
+
+// Generate assessments for mock data
+const MSMES_WITH_ASSESSMENTS = MOCK_MSMES.map((item) => ({
+  ...item,
+  assessment: generateCreditAssessment(item.data),
+}));
+
+export default function LenderDashboard() {
+  const { role } = useRole();
+  const navigate = useNavigate();
+
+  // Redirect if not lender
+  if (role && role !== "lender") {
+    navigate("/");
+  }
+
+  const [searchTerm, setSearchTerm] = useState("");
+  const [riskFilter, setRiskFilter] = useState<string>("all");
+  const [selectedMSME, setSelectedMSME] = useState<(typeof MSMES_WITH_ASSESSMENTS)[0] | null>(null);
+
+  const filteredMSMEs = useMemo(() => {
+    return MSMES_WITH_ASSESSMENTS.filter((msme) => {
+      const matchesSearch =
+        msme.data.businessName?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        msme.data.businessType?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        msme.data.businessAddress?.toLowerCase().includes(searchTerm.toLowerCase());
+
+      const matchesRisk = riskFilter === "all" || msme.assessment.riskLevel === riskFilter;
+
+      return matchesSearch && matchesRisk;
+    });
+  }, [searchTerm, riskFilter]);
+
+  const stats = {
+    total: MSMES_WITH_ASSESSMENTS.length,
+    approveRecommended: MSMES_WITH_ASSESSMENTS.filter(
+      (m) => m.assessment.riskLevel === "very-low" || m.assessment.riskLevel === "low"
+    ).length,
+    reviewRequired: MSMES_WITH_ASSESSMENTS.filter((m) => m.assessment.riskLevel === "medium").length,
+    rejectRecommended: MSMES_WITH_ASSESSMENTS.filter(
+      (m) => m.assessment.riskLevel === "high" || m.assessment.riskLevel === "very-high"
+    ).length,
+  };
+
+  const getRiskColor = (risk: string) => {
+    const colors: Record<string, string> = {
+      "very-low": "bg-success text-success-foreground",
+      low: "bg-accent text-accent-foreground",
+      medium: "bg-warning text-warning-foreground",
+      high: "bg-orange-500 text-white",
+      "very-high": "bg-destructive text-destructive-foreground",
+    };
+    return colors[risk] || "bg-muted text-muted-foreground";
+  };
+
+  const getActionIcon = (action: string) => {
+    if (action === "approve") return <CheckCircle2 className="h-5 w-5 text-success" />;
+    if (action === "review") return <AlertCircle className="h-5 w-5 text-warning" />;
+    return <XCircle className="h-5 w-5 text-destructive" />;
+  };
+
+  return (
+    <Layout>
+      <div className="space-y-6">
+        {/* Header */}
+        <div className="space-y-2">
+          <h1 className="text-3xl md:text-4xl font-bold">🏦 Lender Dashboard</h1>
+          <p className="text-muted-foreground">
+            Browse MSME applications and make AI-assisted lending decisions
+          </p>
+        </div>
+
+        {/* Stats */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <Card>
+            <CardHeader className="pb-3">
+              <CardTitle className="text-sm font-medium text-muted-foreground">Total Applications</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="text-2xl font-bold">{stats.total}</div>
+            </CardContent>
+          </Card>
+
+          <Card className="border-success/50 bg-success/5">
+            <CardHeader className="pb-3">
+              <CardTitle className="text-sm font-medium text-success">Approve</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="text-2xl font-bold text-success">{stats.approveRecommended}</div>
+            </CardContent>
+          </Card>
+
+          <Card className="border-warning/50 bg-warning/5">
+            <CardHeader className="pb-3">
+              <CardTitle className="text-sm font-medium text-warning">Review</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="text-2xl font-bold text-warning">{stats.reviewRequired}</div>
+            </CardContent>
+          </Card>
+
+          <Card className="border-destructive/50 bg-destructive/5">
+            <CardHeader className="pb-3">
+              <CardTitle className="text-sm font-medium text-destructive">Decline</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="text-2xl font-bold text-destructive">{stats.rejectRecommended}</div>
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Main Content */}
+        <Tabs defaultValue="browse" className="w-full">
+          <TabsList className="grid w-full grid-cols-2">
+            <TabsTrigger value="browse">Browse Applications</TabsTrigger>
+            <TabsTrigger value="analysis" disabled={!selectedMSME}>
+              Detailed Analysis
+            </TabsTrigger>
+          </TabsList>
+
+          {/* Browse Tab */}
+          <TabsContent value="browse" className="space-y-4 mt-6">
+            {/* Search and Filter */}
+            <div className="flex flex-col md:flex-row gap-4">
+              <div className="flex-1 relative">
+                <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
+                <Input
+                  placeholder="Search by business name, type, or location..."
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                  className="pl-10"
+                />
+              </div>
+
+              <Select value={riskFilter} onValueChange={setRiskFilter}>
+                <SelectTrigger className="w-full md:w-40">
+                  <Filter className="h-4 w-4 mr-2" />
+                  <SelectValue placeholder="Filter by risk" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">All Risk Levels</SelectItem>
+                  <SelectItem value="very-low">Very Low</SelectItem>
+                  <SelectItem value="low">Low</SelectItem>
+                  <SelectItem value="medium">Medium</SelectItem>
+                  <SelectItem value="high">High</SelectItem>
+                  <SelectItem value="very-high">Very High</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+
+            {/* MSME Cards Grid */}
+            <div className="grid gap-4">
+              {filteredMSMEs.length === 0 ? (
+                <Alert>
+                  <AlertCircle className="h-4 w-4" />
+                  <AlertDescription>No MSMEs match your search criteria</AlertDescription>
+                </Alert>
+              ) : (
+                filteredMSMEs.map((msme, idx) => (
+                  <Card
+                    key={idx}
+                    className={`cursor-pointer hover:shadow-card-lg transition-all ${selectedMSME === msme ? "ring-2 ring-primary" : ""}`}
+                    onClick={() => {
+                      setSelectedMSME(msme);
+                      const browse = document.querySelector('[value="browse"]') as HTMLElement;
+                      browse?.click();
+                      setTimeout(() => {
+                        const analysis = document.querySelector('[value="analysis"]') as HTMLElement;
+                        analysis?.click();
+                      }, 100);
+                    }}
+                  >
+                    <CardContent className="pt-6">
+                      <div className="grid md:grid-cols-12 gap-4 items-start">
+                        {/* Business Info */}
+                        <div className="md:col-span-4">
+                          <h3 className="font-bold text-lg mb-1">{msme.data.businessName}</h3>
+                          <p className="text-sm text-muted-foreground mb-2">{msme.data.businessType}</p>
+                          <p className="text-xs text-muted-foreground">{msme.data.businessAddress}</p>
+                        </div>
+
+                        {/* Credit Score */}
+                        <div className="md:col-span-2">
+                          <p className="text-xs text-muted-foreground mb-1">Credit Score</p>
+                          <div className="text-2xl font-bold text-primary">{msme.assessment.creditScore}</div>
+                          <p className="text-xs text-muted-foreground">Out of 900</p>
+                        </div>
+
+                        {/* Risk Badge */}
+                        <div className="md:col-span-2">
+                          <p className="text-xs text-muted-foreground mb-2">Risk Level</p>
+                          <Badge className={getRiskColor(msme.assessment.riskLevel)}>
+                            {msme.assessment.riskLevel.replace("-", " ")}
+                          </Badge>
+                        </div>
+
+                        {/* Action */}
+                        <div className="md:col-span-2 flex items-center justify-center">
+                          <div className="flex flex-col items-center gap-2">
+                            {getActionIcon(msme.assessment.loanEligibility.eligible ? "approve" : "review")}
+                            <span className="text-xs font-semibold">
+                              {msme.assessment.loanEligibility.eligible ? "Eligible" : "Review"}
+                            </span>
+                          </div>
+                        </div>
+
+                        {/* View Button */}
+                        <div className="md:col-span-2">
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setSelectedMSME(msme);
+                            }}
+                            className="w-full"
+                          >
+                            View Details
+                          </Button>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                ))
+              )}
+            </div>
+          </TabsContent>
+
+          {/* Analysis Tab */}
+          <TabsContent value="analysis" className="space-y-6 mt-6">
+            {selectedMSME && <LenderAnalysisView msme={selectedMSME} allMSMEs={MSMES_WITH_ASSESSMENTS} />}
+          </TabsContent>
+        </Tabs>
+      </div>
+    </Layout>
+  );
+}
+
+interface LenderAnalysisViewProps {
+  msme: (typeof MSMES_WITH_ASSESSMENTS)[0];
+  allMSMEs: (typeof MSMES_WITH_ASSESSMENTS)[];
+}
+
+function LenderAnalysisView({ msme, allMSMEs }: LenderAnalysisViewProps) {
+  const scorePercentile = Math.round(
+    (allMSMEs.filter((m) => m.assessment.creditScore >= msme.assessment.creditScore).length /
+      allMSMEs.length) *
+      100
+  );
+
+  const getRiskColor = (risk: string) => {
+    const colors: Record<string, string> = {
+      "very-low": "bg-success text-success-foreground",
+      low: "bg-accent text-accent-foreground",
+      medium: "bg-warning text-warning-foreground",
+      high: "bg-orange-500 text-white",
+      "very-high": "bg-destructive text-destructive-foreground",
+    };
+    return colors[risk] || "bg-muted text-muted-foreground";
+  };
+
+  const getRecommendedAction = (riskLevel: string) => {
+    if (riskLevel === "very-low" || riskLevel === "low") return "approve";
+    if (riskLevel === "medium") return "review";
+    return "reject";
+  };
+
+  const actionMap = {
+    approve: { label: "APPROVE", color: "bg-success text-success-foreground", icon: "✓" },
+    review: { label: "REVIEW", color: "bg-warning text-warning-foreground", icon: "⚠" },
+    reject: { label: "DECLINE", color: "bg-destructive text-destructive-foreground", icon: "✕" },
+  };
+
+  const action = getRecommendedAction(msme.assessment.riskLevel);
+  const actionInfo = actionMap[action as keyof typeof actionMap];
+
+  return (
+    <div className="space-y-6">
+      {/* Main Analysis Card */}
+      <div className="grid md:grid-cols-3 gap-6">
+        <div className="md:col-span-2">
+          <Card>
+            <CardHeader>
+              <div className="flex justify-between items-start mb-4">
+                <div>
+                  <CardTitle className="text-2xl mb-1">{msme.data.businessName}</CardTitle>
+                  <CardDescription>{msme.data.businessType} • {msme.data.businessAddress}</CardDescription>
+                </div>
+                <div className={`px-4 py-2 rounded-lg font-bold text-white ${actionInfo.color}`}>
+                  {actionInfo.icon} {actionInfo.label}
+                </div>
+              </div>
+            </CardHeader>
+            <CardContent className="space-y-6">
+              {/* Risk Assessment */}
+              <div>
+                <h3 className="font-semibold mb-3">Risk Assessment</h3>
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between p-3 bg-secondary/5 rounded-lg">
+                    <span className="text-sm">Risk Level</span>
+                    <Badge className={getRiskColor(msme.assessment.riskLevel)}>
+                      {msme.assessment.riskLevel.replace("-", " ").toUpperCase()}
+                    </Badge>
+                  </div>
+
+                  <div className="flex items-center justify-between p-3 bg-secondary/5 rounded-lg">
+                    <span className="text-sm">Credit Score Percentile</span>
+                    <span className="font-bold text-primary">{scorePercentile}th</span>
+                  </div>
+
+                  <div className="flex items-center justify-between p-3 bg-secondary/5 rounded-lg">
+                    <span className="text-sm">Loan Eligible</span>
+                    <span className={`font-bold ${msme.assessment.loanEligibility.eligible ? "text-success" : "text-destructive"}`}>
+                      {msme.assessment.loanEligibility.eligible ? "Yes" : "No"}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Financial Overview */}
+              <div>
+                <h3 className="font-semibold mb-3">Financial Overview</h3>
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="p-3 bg-primary/5 rounded-lg">
+                    <p className="text-xs text-muted-foreground mb-1">Annual Revenue</p>
+                    <p className="font-bold text-primary">₹{(msme.data.annualRevenue || 0).toLocaleString()}</p>
+                  </div>
+
+                  <div className="p-3 bg-primary/5 rounded-lg">
+                    <p className="text-xs text-muted-foreground mb-1">Years in Business</p>
+                    <p className="font-bold text-primary">{msme.data.yearsInBusiness} years</p>
+                  </div>
+
+                  <div className="p-3 bg-primary/5 rounded-lg">
+                    <p className="text-xs text-muted-foreground mb-1">Employees</p>
+                    <p className="font-bold text-primary">{msme.data.employeeCount}</p>
+                  </div>
+
+                  <div className="p-3 bg-primary/5 rounded-lg">
+                    <p className="text-xs text-muted-foreground mb-1">Existing Loans</p>
+                    <p className="font-bold text-primary">{msme.data.existingLoans || 0}</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Loan Recommendation */}
+              {msme.assessment.loanEligibility.eligible && (
+                <div>
+                  <h3 className="font-semibold mb-3">Recommended Loan Amount</h3>
+                  <div className="p-4 border-2 border-primary/30 bg-primary/5 rounded-lg">
+                    <p className="text-xs text-muted-foreground mb-2">Maximum Amount</p>
+                    <p className="text-3xl font-bold text-primary mb-3">
+                      ₹{msme.assessment.loanEligibility.maxAmount.toLocaleString()}
+                    </p>
+                    <p className="text-xs text-muted-foreground mb-2">Suggested Amount</p>
+                    <p className="text-2xl font-bold text-primary">
+                      ₹{msme.assessment.loanEligibility.recommendedAmount.toLocaleString()}
+                    </p>
+                  </div>
+                </div>
+              )}
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Quick Stats Sidebar */}
+        <div className="space-y-4">
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-base">Credit Score</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="text-center">
+                <div className="text-5xl font-bold text-primary mb-2">{msme.assessment.creditScore}</div>
+                <p className="text-sm text-muted-foreground mb-4">Out of 900</p>
+                <div className="w-full bg-secondary/20 rounded-full h-2">
+                  <div
+                    className="bg-primary h-2 rounded-full transition-all"
+                    style={{ width: `${(msme.assessment.creditScore / 900) * 100}%` }}
+                  ></div>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-base">Business Profile</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-3 text-sm">
+              <div>
+                <p className="text-xs text-muted-foreground mb-1">Credit History</p>
+                <p className="font-semibold text-capitalize">{msme.data.creditHistory || "Not provided"}</p>
+              </div>
+              <div>
+                <p className="text-xs text-muted-foreground mb-1">Repayment History</p>
+                <p className="font-semibold">{msme.data.repaymentHistory || "Not provided"}</p>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Alert>
+            <AlertCircle className="h-4 w-4" />
+            <AlertDescription className="text-xs">
+              This analysis is AI-generated. Always conduct independent due diligence before lending decisions.
+            </AlertDescription>
+          </Alert>
+        </div>
+      </div>
+    </div>
+  );
+}
