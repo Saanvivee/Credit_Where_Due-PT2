@@ -303,6 +303,45 @@ export default function MSMEDashboard() {
                       </div>
                     </div>
 
+                    {/* Loan Requirements */}
+                    <div className="space-y-4">
+                      <h3 className="font-semibold text-sm">Loan Requirements</h3>
+                      <div className="space-y-3">
+                        <div>
+                          <Label htmlFor="loanAmount" className="text-sm font-medium">
+                            Loan Amount Needed (₹)
+                          </Label>
+                          <Input
+                            id="loanAmount"
+                            type="number"
+                            placeholder="e.g., 500000"
+                            value={formData.loanAmount || ""}
+                            onChange={(e) => handleInputChange("loanAmount", e.target.value ? parseInt(e.target.value) : 0)}
+                          />
+                          <p className="text-xs text-muted-foreground mt-1">
+                            Enter the amount you need to borrow for your business
+                          </p>
+                        </div>
+
+                        <div>
+                          <Label htmlFor="loanPurpose" className="text-sm font-medium">
+                            Purpose of Loan
+                          </Label>
+                          <textarea
+                            id="loanPurpose"
+                            placeholder="e.g., Buy new equipment, expand operations, working capital, inventory, etc."
+                            value={formData.loanPurpose || ""}
+                            onChange={(e) => handleInputChange("loanPurpose", e.target.value)}
+                            className="w-full px-3 py-2 border border-input rounded-md bg-background text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
+                            rows={3}
+                          />
+                          <p className="text-xs text-muted-foreground mt-1">
+                            Briefly explain why you need this loan and how it will help your business grow
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+
                     {/* Optional Info */}
                     <div className="space-y-4">
                       <h3 className="font-semibold text-sm">Additional Information (Optional)</h3>
