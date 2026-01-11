@@ -328,13 +328,11 @@ export default function MSMEDashboard() {
                           <Label htmlFor="loanPurpose" className="text-sm font-medium">
                             Purpose of Loan
                           </Label>
-                          <textarea
+                          <Textarea
                             id="loanPurpose"
                             placeholder="e.g., Buy new equipment, expand operations, working capital, inventory, etc."
                             value={formData.loanPurpose || ""}
                             onChange={(e) => handleInputChange("loanPurpose", e.target.value)}
-                            className="w-full px-3 py-2 border border-input rounded-md bg-background text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
-                            rows={3}
                           />
                           <p className="text-xs text-muted-foreground mt-1">
                             Briefly explain why you need this loan and how it will help your business grow
