@@ -173,46 +173,48 @@ export default function PolicyMakerDashboard() {
         </Alert>
 
         {/* High-Level Stats */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-          <Card>
-            <CardHeader className="pb-3">
-              <CardTitle className="text-sm font-medium text-muted-foreground">Total MSMEs Assessed</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="text-3xl font-bold">{AGGREGATED_INSIGHTS.totalMSMEs}</div>
-            </CardContent>
-          </Card>
+        {aggregatedInsights && (
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <Card>
+              <CardHeader className="pb-3">
+                <CardTitle className="text-sm font-medium text-muted-foreground">Total MSMEs Assessed</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="text-3xl font-bold">{aggregatedInsights.totalMSMEs}</div>
+              </CardContent>
+            </Card>
 
-          <Card>
-            <CardHeader className="pb-3">
-              <CardTitle className="text-sm font-medium text-muted-foreground">Average Credit Score</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="text-3xl font-bold text-primary">{AGGREGATED_INSIGHTS.averageCreditScore}</div>
-              <p className="text-xs text-muted-foreground mt-1">Out of 900</p>
-            </CardContent>
-          </Card>
+            <Card>
+              <CardHeader className="pb-3">
+                <CardTitle className="text-sm font-medium text-muted-foreground">Average Credit Score</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="text-3xl font-bold text-primary">{aggregatedInsights.averageCreditScore}</div>
+                <p className="text-xs text-muted-foreground mt-1">Out of 900</p>
+              </CardContent>
+            </Card>
 
-          <Card>
-            <CardHeader className="pb-3">
-              <CardTitle className="text-sm font-medium text-muted-foreground">Credit Gaps</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="text-3xl font-bold text-warning">{AGGREGATED_INSIGHTS.creditGaps.length}</div>
-              <p className="text-xs text-muted-foreground mt-1">Sectors with gaps</p>
-            </CardContent>
-          </Card>
+            <Card>
+              <CardHeader className="pb-3">
+                <CardTitle className="text-sm font-medium text-muted-foreground">Credit Gaps</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="text-3xl font-bold text-warning">{aggregatedInsights.creditGaps.length}</div>
+                <p className="text-xs text-muted-foreground mt-1">Sectors with gaps</p>
+              </CardContent>
+            </Card>
 
-          <Card>
-            <CardHeader className="pb-3">
-              <CardTitle className="text-sm font-medium text-muted-foreground">Recommended Schemes</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="text-3xl font-bold text-accent">{AGGREGATED_INSIGHTS.recommendedSchemes.length}</div>
-              <p className="text-xs text-muted-foreground mt-1">Active schemes</p>
-            </CardContent>
-          </Card>
-        </div>
+            <Card>
+              <CardHeader className="pb-3">
+                <CardTitle className="text-sm font-medium text-muted-foreground">Recommended Schemes</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="text-3xl font-bold text-accent">{aggregatedInsights.recommendedSchemes.length}</div>
+                <p className="text-xs text-muted-foreground mt-1">Active schemes</p>
+              </CardContent>
+            </Card>
+          </div>
+        )}
 
         {/* Main Content Tabs */}
         <Tabs defaultValue="overview" className="w-full">
