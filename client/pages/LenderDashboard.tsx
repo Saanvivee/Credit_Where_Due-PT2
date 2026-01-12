@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useRole } from "@/hooks/useRole";
 import { Layout } from "@/components/Layout";
@@ -9,10 +9,10 @@ import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Search, TrendingUp, Filter, CheckCircle2, AlertCircle, XCircle } from "lucide-react";
+import { Search, TrendingUp, Filter, CheckCircle2, AlertCircle, XCircle, Sparkles } from "lucide-react";
 import { UserDashboard } from "@/components/UserDashboard";
 import { generateCreditAssessment } from "@/services/ai";
-import type { CreditAssessment, MSMEData } from "@shared/types";
+import type { CreditAssessment, MSMEData, PublishedMSME } from "@shared/types";
 
 // Mock MSME data for demo purposes
 const MOCK_MSMES: Array<{ data: Partial<MSMEData>; assessment: CreditAssessment }> = [
