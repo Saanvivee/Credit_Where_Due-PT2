@@ -243,6 +243,58 @@ export default function LenderDashboard() {
           </Card>
         </div>
 
+        {/* Action Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <Card className="border-success/50 bg-success/5">
+            <CardHeader className="pb-3 flex flex-row items-center justify-between space-y-0">
+              <CardTitle className="text-sm font-medium text-success">Approved</CardTitle>
+              <CheckCircle2 className="h-5 w-5 text-success" />
+            </CardHeader>
+            <CardContent>
+              <div className="text-3xl font-bold text-success">{actionStats.approved}</div>
+              <p className="text-xs text-muted-foreground mt-1">Applications approved</p>
+            </CardContent>
+          </Card>
+
+          <Card className="border-warning/50 bg-warning/5">
+            <CardHeader className="pb-3 flex flex-row items-center justify-between space-y-0">
+              <CardTitle className="text-sm font-medium text-warning">Under Review</CardTitle>
+              <AlertCircle className="h-5 w-5 text-warning" />
+            </CardHeader>
+            <CardContent>
+              <div className="text-3xl font-bold text-warning">{actionStats.reviewed}</div>
+              <p className="text-xs text-muted-foreground mt-1">Applications in review</p>
+            </CardContent>
+          </Card>
+
+          <Card className="border-destructive/50 bg-destructive/5">
+            <CardHeader className="pb-3 flex flex-row items-center justify-between space-y-0">
+              <CardTitle className="text-sm font-medium text-destructive">Declined</CardTitle>
+              <XCircle className="h-5 w-5 text-destructive" />
+            </CardHeader>
+            <CardContent>
+              <div className="text-3xl font-bold text-destructive">{actionStats.declined}</div>
+              <p className="text-xs text-muted-foreground mt-1">Applications declined</p>
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Header with Settings */}
+        <div className="flex items-center justify-between">
+          <div className="space-y-0">
+            <h2 className="text-xl font-semibold">Browse Applications</h2>
+            <p className="text-sm text-muted-foreground">View and evaluate MSME loan applications</p>
+          </div>
+          <Button
+            variant="outline"
+            size="icon"
+            onClick={() => setIsSettingsOpen(true)}
+            title="Lender Settings"
+          >
+            <Settings className="h-4 w-4" />
+          </Button>
+        </div>
+
         {/* Main Content */}
         <Tabs defaultValue="browse" className="w-full">
           <TabsList className="grid w-full grid-cols-2">
