@@ -11,12 +11,13 @@ import { Textarea } from "@/components/ui/textarea";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Progress } from "@/components/ui/progress";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { AlertCircle, CheckCircle2, TrendingUp, Target } from "lucide-react";
+import { AlertCircle, CheckCircle2, TrendingUp, Target, Upload } from "lucide-react";
 import { FileUpload } from "@/components/FileUpload";
 import { UserDashboard } from "@/components/UserDashboard";
+import { PublishModal } from "@/components/PublishModal";
 import { generateCreditAssessment } from "@/services/ai";
 import { validateMSMEData, hasMinimumDataForAssessment } from "@/services/validation";
-import type { MSMEData, CreditAssessment } from "@shared/types";
+import type { MSMEData, CreditAssessment, PublishedMSME } from "@shared/types";
 
 export default function MSMEDashboard() {
   const { role } = useRole();
