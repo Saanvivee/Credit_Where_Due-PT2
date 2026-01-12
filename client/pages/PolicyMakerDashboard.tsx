@@ -150,7 +150,15 @@ export default function PolicyMakerDashboard() {
 
         {/* Header */}
         <div className="space-y-2">
-          <h1 className="text-3xl md:text-4xl font-bold">🏛️ Government Policy Dashboard</h1>
+          <div className="flex items-center gap-2">
+            <h1 className="text-3xl md:text-4xl font-bold">🏛️ Government Policy Dashboard</h1>
+            {hasPublishedMSMEs && (
+              <Badge variant="secondary" className="gap-1">
+                <Sparkles className="h-3 w-3" />
+                Live Data
+              </Badge>
+            )}
+          </div>
           <p className="text-muted-foreground">
             Aggregated, anonymized insights for MSME health, credit gaps, and policy interventions
           </p>
