@@ -480,6 +480,36 @@ function LenderAnalysisView({ msme, allMSMEs }: LenderAnalysisViewProps) {
                   </div>
                 </div>
               )}
+
+              {/* Action Buttons */}
+              <div className="border-t pt-6">
+                <h3 className="font-semibold mb-3">Your Decision</h3>
+                <div className="grid grid-cols-3 gap-3">
+                  <Button
+                    onClick={() => handleApproveAction("approve")}
+                    className="bg-success hover:bg-success/90 text-white gap-2"
+                  >
+                    <CheckCircle2 className="h-4 w-4" />
+                    Approve
+                  </Button>
+                  <Button
+                    onClick={() => handleApproveAction("review")}
+                    variant="outline"
+                    className="border-warning text-warning hover:bg-warning/5 gap-2"
+                  >
+                    <AlertCircle className="h-4 w-4" />
+                    Review
+                  </Button>
+                  <Button
+                    onClick={() => handleApproveAction("decline")}
+                    variant="destructive"
+                    className="gap-2"
+                  >
+                    <XCircle className="h-4 w-4" />
+                    Decline
+                  </Button>
+                </div>
+              </div>
             </CardContent>
           </Card>
         </div>
