@@ -42,6 +42,11 @@ export default function MSMEDashboard() {
 
   const [activeTab, setActiveTab] = useState("profile");
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [isPublishModalOpen, setIsPublishModalOpen] = useState(false);
+  const [isPublished, setIsPublished] = useState(() => {
+    const saved = localStorage.getItem("msmePublished");
+    return saved ? JSON.parse(saved) : false;
+  });
 
   // Save form data to localStorage whenever it changes
   useEffect(() => {
