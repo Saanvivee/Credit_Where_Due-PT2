@@ -592,6 +592,24 @@ function MSMEAssessmentView({ assessment, formData, isPublished, onPublishClick 
                 )}
               </div>
             </div>
+
+            {/* Publish Button */}
+            <div className="border-t pt-4">
+              {isPublished ? (
+                <div className="flex items-center gap-2 p-3 bg-success/10 border border-success/30 rounded-lg">
+                  <CheckCircle2 className="h-5 w-5 text-success" />
+                  <div>
+                    <p className="text-sm font-medium text-success">Published</p>
+                    <p className="text-xs text-muted-foreground">Your profile is visible to banks and government</p>
+                  </div>
+                </div>
+              ) : (
+                <Button onClick={onPublishClick} className="w-full gap-2" size="lg">
+                  <Upload className="h-4 w-4" />
+                  Publish to Banks & Government
+                </Button>
+              )}
+            </div>
           </CardContent>
         </Card>
 
