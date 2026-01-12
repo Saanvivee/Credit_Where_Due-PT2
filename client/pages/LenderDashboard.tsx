@@ -89,7 +89,7 @@ const MOCK_MSMES: Array<{ data: Partial<MSMEData>; assessment: CreditAssessment 
 ];
 
 // Generate assessments for mock data
-const MSMES_WITH_ASSESSMENTS = MOCK_MSMES.map((item) => ({
+const MOCK_MSMES_WITH_ASSESSMENTS = MOCK_MSMES.map((item) => ({
   ...item,
   assessment: generateCreditAssessment(item.data),
 }));
@@ -105,7 +105,25 @@ export default function LenderDashboard() {
 
   const [searchTerm, setSearchTerm] = useState("");
   const [riskFilter, setRiskFilter] = useState<string>("all");
-  const [selectedMSME, setSelectedMSME] = useState<(typeof MSMES_WITH_ASSESSMENTS)[0] | null>(null);
+  const [selectedMSME, setSelectedMSME] = useState<{ data: Partial<MSMEData>; assessment: CreditAssessment } | null>(null);
+  const [msmesList, setMsmesList] = useState<{ data: Partial<MSMEData>; assessment: CreditAssessment }[]>([]);
+
+  // Load published MSMEs from localStorage
+  useEffect(() => {
+    const publishedMSMEs = localStorage.getItem("publishedMSMEs");
+    const published = publishedMSMEs ? JSON.parse(publishedMSMEs) : [];
+
+    // Convert published MSMEs to the format expected by this component
+    const publishedFormatted = published.map((p: PublishedMSME) => ({
+      data: p.msmeData,
+      assessment: p.assessment,
+      publishedId: p.id,
+      publishedAt: p.publishedAt,
+    }));
+
+    // Combine mock data with published MSMEs
+    setMsmesList([...publishedFormatted, ...MOCK_MSMES_WITH_ASSESSMENTS]);
+  }, []);
 
   const filteredMSMEs = useMemo(() => {
     return MSMES_WITH_ASSESSMENTS.filter((msme) => {
