@@ -128,6 +128,21 @@ export default function MSMEDashboard() {
     }
   };
 
+  const handlePublish = (publishedMSME: PublishedMSME) => {
+    // Get existing published MSMEs from localStorage
+    const existingPublished = localStorage.getItem("publishedMSMEs");
+    const publishedList = existingPublished ? JSON.parse(existingPublished) : [];
+
+    // Add new published MSME
+    publishedList.push(publishedMSME);
+
+    // Save to localStorage
+    localStorage.setItem("publishedMSMEs", JSON.stringify(publishedList));
+    localStorage.setItem("msmePublished", JSON.stringify(true));
+
+    setIsPublished(true);
+  };
+
   const validation = validateMSMEData(formData);
   const completionPercentage = validation.completionPercentage;
 
