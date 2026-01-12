@@ -107,6 +107,8 @@ export default function LenderDashboard() {
   const [riskFilter, setRiskFilter] = useState<string>("all");
   const [selectedMSME, setSelectedMSME] = useState<{ data: Partial<MSMEData>; assessment: CreditAssessment } | null>(null);
   const [msmesList, setMsmesList] = useState<{ data: Partial<MSMEData>; assessment: CreditAssessment }[]>([]);
+  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  const [lenderActions, setLenderActions] = useState<any[]>([]);
 
   // Load published MSMEs from localStorage
   useEffect(() => {
