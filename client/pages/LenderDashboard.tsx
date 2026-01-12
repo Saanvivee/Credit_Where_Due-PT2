@@ -9,7 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Search, TrendingUp, Filter, CheckCircle2, AlertCircle, XCircle, Sparkles } from "lucide-react";
+import { Search, TrendingUp, Filter, CheckCircle2, AlertCircle, XCircle, Sparkles, Settings } from "lucide-react";
 import { UserDashboard } from "@/components/UserDashboard";
 import { generateCreditAssessment } from "@/services/ai";
 import type { CreditAssessment, MSMEData, PublishedMSME } from "@shared/types";
