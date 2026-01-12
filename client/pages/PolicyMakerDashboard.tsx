@@ -101,15 +101,10 @@ const MOCK_MSMES: Array<{ data: Partial<MSMEData>; assessment: CreditAssessment 
 ];
 
 // Generate assessments for mock data
-const MSMES_WITH_ASSESSMENTS = MOCK_MSMES.map((item) => ({
+const MOCK_MSMES_WITH_ASSESSMENTS = MOCK_MSMES.map((item) => ({
   ...item,
   assessment: generateCreditAssessment(item.data),
 }));
-
-const AGGREGATED_INSIGHTS = generateAggregatedInsights(
-  MSMES_WITH_ASSESSMENTS.map((m) => m.assessment),
-  MSMES_WITH_ASSESSMENTS.map((m) => m.data)
-);
 
 export default function PolicyMakerDashboard() {
   const { role } = useRole();
@@ -119,6 +114,33 @@ export default function PolicyMakerDashboard() {
   if (role && role !== "policymaker") {
     navigate("/");
   }
+
+  const [aggregatedInsights, setAggregatedInsights] = useState<AggregatedInsight | null>(null);
+  const [hasPublishedMSMEs, setHasPublishedMSMEs] = useState(false);
+
+  // Load published MSMEs and recalculate insights
+  useEffect(() => {
+    const publishedMSMEs = localStorage.getItem("publishedMSMEs");
+    const published: PublishedMSME[] = publishedMSMEs ? JSON.parse(publishedMSMEs) : [];
+
+    // Convert published MSMEs to the expected format
+    const publishedFormatted = published.map((p) => ({
+      data: p.msmeData,
+      assessment: p.assessment,
+    }));
+
+    // Combine mock data with published MSMEs
+    const allMSMEs = [...publishedFormatted, ...MOCK_MSMES_WITH_ASSESSMENTS];
+
+    // Recalculate aggregated insights
+    const insights = generateAggregatedInsights(
+      allMSMEs.map((m) => m.assessment),
+      allMSMEs.map((m) => m.data)
+    );
+
+    setAggregatedInsights(insights);
+    setHasPublishedMSMEs(published.length > 0);
+  }, []);
 
   return (
     <Layout>
