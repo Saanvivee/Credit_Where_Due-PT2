@@ -287,7 +287,15 @@ export default function LenderDashboard() {
                       <div className="grid md:grid-cols-12 gap-4 items-start">
                         {/* Business Info */}
                         <div className="md:col-span-4">
-                          <h3 className="font-bold text-lg mb-1">{msme.data.businessName}</h3>
+                          <div className="flex items-center gap-2 mb-1">
+                            <h3 className="font-bold text-lg">{msme.data.businessName}</h3>
+                            {(msme as any).publishedAt && (
+                              <Badge variant="secondary" className="gap-1 text-xs">
+                                <Sparkles className="h-3 w-3" />
+                                New
+                              </Badge>
+                            )}
+                          </div>
                           <p className="text-sm text-muted-foreground mb-2">{msme.data.businessType}</p>
                           <p className="text-xs text-muted-foreground">{msme.data.businessAddress}</p>
                         </div>
