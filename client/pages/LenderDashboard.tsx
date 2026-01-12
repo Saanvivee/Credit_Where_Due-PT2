@@ -360,9 +360,35 @@ export default function LenderDashboard() {
 interface LenderAnalysisViewProps {
   msme: (typeof MSMES_WITH_ASSESSMENTS)[0];
   allMSMEs: (typeof MSMES_WITH_ASSESSMENTS)[];
+  onActionTaken?: (msmeId: string, action: "approve" | "review" | "decline") => void;
 }
 
-function LenderAnalysisView({ msme, allMSMEs }: LenderAnalysisViewProps) {
+function LenderAnalysisView({ msme, allMSMEs, onActionTaken }: LenderAnalysisViewProps) {
+  const handleApproveAction = (action: "approve" | "review" | "decline") => {
+    // Save action to localStorage
+    const actions = localStorage.getItem("lenderActions");
+    const actionsList = actions ? JSON.parse(actions) : [];
+
+    // Remove any previous action for this MSME
+    const filtered = actionsList.filter((a: any) => a.msmeId !== (msme as any).publishedId && a.msmeName !== msme.data.businessName);
+
+    // Add new action
+    filtered.push({
+      msmeId: (msme as any).publishedId || msme.data.businessName,
+      msmeName: msme.data.businessName,
+      action,
+      timestamp: new Date().toISOString(),
+    });
+
+    localStorage.setItem("lenderActions", JSON.stringify(filtered));
+
+    if (onActionTaken) {
+      onActionTaken((msme as any).publishedId || msme.data.businessName, action);
+    }
+
+    // Show success message
+    alert(`Application marked as "${action.toUpperCase()}"`);
+  };
   const scorePercentile = Math.round(
     (allMSMEs.filter((m) => m.assessment.creditScore >= msme.assessment.creditScore).length /
       allMSMEs.length) *
