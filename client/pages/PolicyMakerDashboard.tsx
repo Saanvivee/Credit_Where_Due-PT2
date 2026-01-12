@@ -227,22 +227,22 @@ export default function PolicyMakerDashboard() {
 
           {/* Overview Tab */}
           <TabsContent value="overview" className="space-y-6 mt-6">
-            <OverviewSection insights={AGGREGATED_INSIGHTS} />
+            {aggregatedInsights && <OverviewSection insights={aggregatedInsights} />}
           </TabsContent>
 
           {/* Credit Gaps Tab */}
           <TabsContent value="gaps" className="space-y-6 mt-6">
-            <CreditGapsSection insights={AGGREGATED_INSIGHTS} />
+            {aggregatedInsights && <CreditGapsSection insights={aggregatedInsights} />}
           </TabsContent>
 
           {/* Schemes Tab */}
           <TabsContent value="schemes" className="space-y-6 mt-6">
-            <SchemesSection insights={AGGREGATED_INSIGHTS} />
+            {aggregatedInsights && <SchemesSection insights={aggregatedInsights} />}
           </TabsContent>
 
           {/* Insights Tab */}
           <TabsContent value="insights" className="space-y-6 mt-6">
-            <InsightsSection insights={AGGREGATED_INSIGHTS} />
+            {aggregatedInsights && <InsightsSection insights={aggregatedInsights} />}
           </TabsContent>
         </Tabs>
 
