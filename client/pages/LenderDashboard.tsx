@@ -349,7 +349,7 @@ export default function LenderDashboard() {
 
           {/* Analysis Tab */}
           <TabsContent value="analysis" className="space-y-6 mt-6">
-            {selectedMSME && <LenderAnalysisView msme={selectedMSME} allMSMEs={MSMES_WITH_ASSESSMENTS} />}
+            {selectedMSME && <LenderAnalysisView msme={selectedMSME} allMSMEs={msmesList} />}
           </TabsContent>
         </Tabs>
       </div>
