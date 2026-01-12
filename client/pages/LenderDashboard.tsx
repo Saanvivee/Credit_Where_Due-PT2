@@ -433,6 +433,79 @@ export default function LenderDashboard() {
           </TabsContent>
         </Tabs>
       </div>
+
+      {/* Settings Modal */}
+      <Dialog open={isSettingsOpen} onOpenChange={setIsSettingsOpen}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle>Lender Settings</DialogTitle>
+            <DialogDescription>Configure your lending preferences and rules</DialogDescription>
+          </DialogHeader>
+
+          <div className="space-y-4 py-4">
+            {/* Risk Tolerance */}
+            <div className="space-y-3">
+              <Label className="text-sm font-semibold">Risk Tolerance Level</Label>
+              <Select defaultValue="medium">
+                <SelectTrigger>
+                  <SelectValue placeholder="Select risk level" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="low">Low Risk (Only Approve Very Low)</SelectItem>
+                  <SelectItem value="medium">Medium Risk (Approve Low + Medium)</SelectItem>
+                  <SelectItem value="high">High Risk (Approve All)</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+
+            {/* Minimum Credit Score */}
+            <div className="space-y-3">
+              <Label className="text-sm font-semibold">Minimum Credit Score</Label>
+              <div className="flex items-center gap-4">
+                <Input type="number" placeholder="e.g., 600" min="300" max="900" defaultValue="600" />
+                <span className="text-sm text-muted-foreground">out of 900</span>
+              </div>
+            </div>
+
+            {/* Auto-Actions */}
+            <div className="space-y-3">
+              <Label className="text-sm font-semibold">Automatic Actions</Label>
+              <div className="flex items-center justify-between p-3 border rounded-lg">
+                <span className="text-sm">Auto-approve very low risk applications</span>
+                <input type="checkbox" className="h-4 w-4" defaultChecked />
+              </div>
+            </div>
+
+            {/* Loan Amount Limits */}
+            <div className="space-y-3">
+              <Label className="text-sm font-semibold">Maximum Loan Per Application</Label>
+              <Input
+                type="number"
+                placeholder="e.g., 5000000"
+                defaultValue="5000000"
+              />
+              <p className="text-xs text-muted-foreground">Recommended loan amounts above this will be flagged</p>
+            </div>
+          </div>
+
+          <DialogFooter className="gap-2 sm:gap-0">
+            <Button
+              variant="outline"
+              onClick={() => setIsSettingsOpen(false)}
+            >
+              Cancel
+            </Button>
+            <Button
+              onClick={() => {
+                setIsSettingsOpen(false);
+                // TODO: Save settings to localStorage
+              }}
+            >
+              Save Settings
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </Layout>
   );
 }
