@@ -71,3 +71,12 @@ export interface LenderAnalysis {
     riskPercentile: number;
   };
 }
+
+export interface PublishedMSME {
+  id: string;
+  msmeData: Partial<MSMEData>;
+  assessment: CreditAssessment;
+  publishedAt: Date;
+  updatedAt?: Date;
+  status: "active" | "withdrawn";
+}
