@@ -8,6 +8,7 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { BarChart3, TrendingDown, MapPin, Target, AlertTriangle, Download } from "lucide-react";
+import { UserDashboard } from "@/components/UserDashboard";
 import { generateCreditAssessment, generateAggregatedInsights } from "@/services/ai";
 import type { CreditAssessment, MSMEData, AggregatedInsight } from "@shared/types";
 
