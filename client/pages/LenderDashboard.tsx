@@ -10,6 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Search, TrendingUp, Filter, CheckCircle2, AlertCircle, XCircle } from "lucide-react";
+import { UserDashboard } from "@/components/UserDashboard";
 import { generateCreditAssessment } from "@/services/ai";
 import type { CreditAssessment, MSMEData } from "@shared/types";
 
