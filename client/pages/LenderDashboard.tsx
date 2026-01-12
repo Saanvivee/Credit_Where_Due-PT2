@@ -126,7 +126,7 @@ export default function LenderDashboard() {
   }, []);
 
   const filteredMSMEs = useMemo(() => {
-    return MSMES_WITH_ASSESSMENTS.filter((msme) => {
+    return msmesList.filter((msme) => {
       const matchesSearch =
         msme.data.businessName?.toLowerCase().includes(searchTerm.toLowerCase()) ||
         msme.data.businessType?.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -136,18 +136,21 @@ export default function LenderDashboard() {
 
       return matchesSearch && matchesRisk;
     });
-  }, [searchTerm, riskFilter]);
+  }, [searchTerm, riskFilter, msmesList]);
 
-  const stats = {
-    total: MSMES_WITH_ASSESSMENTS.length,
-    approveRecommended: MSMES_WITH_ASSESSMENTS.filter(
-      (m) => m.assessment.riskLevel === "very-low" || m.assessment.riskLevel === "low"
-    ).length,
-    reviewRequired: MSMES_WITH_ASSESSMENTS.filter((m) => m.assessment.riskLevel === "medium").length,
-    rejectRecommended: MSMES_WITH_ASSESSMENTS.filter(
-      (m) => m.assessment.riskLevel === "high" || m.assessment.riskLevel === "very-high"
-    ).length,
-  };
+  const stats = useMemo(
+    () => ({
+      total: msmesList.length,
+      approveRecommended: msmesList.filter(
+        (m) => m.assessment.riskLevel === "very-low" || m.assessment.riskLevel === "low"
+      ).length,
+      reviewRequired: msmesList.filter((m) => m.assessment.riskLevel === "medium").length,
+      rejectRecommended: msmesList.filter(
+        (m) => m.assessment.riskLevel === "high" || m.assessment.riskLevel === "very-high"
+      ).length,
+    }),
+    [msmesList]
+  );
 
   const getRiskColor = (risk: string) => {
     const colors: Record<string, string> = {
