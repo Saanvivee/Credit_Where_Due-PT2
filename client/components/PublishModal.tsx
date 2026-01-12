@@ -1,6 +1,13 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { CheckCircle2, AlertCircle, Send } from "lucide-react";
 import type { PublishedMSME, MSMEData, CreditAssessment } from "@shared/types";
@@ -13,13 +20,19 @@ interface PublishModalProps {
   onPublish: (publishedMSME: PublishedMSME) => void;
 }
 
-export function PublishModal({ isOpen, onOpenChange, assessment, formData, onPublish }: PublishModalProps) {
+export function PublishModal({
+  isOpen,
+  onOpenChange,
+  assessment,
+  formData,
+  onPublish,
+}: PublishModalProps) {
   const [isPublishing, setIsPublishing] = useState(false);
   const [isPublished, setIsPublished] = useState(false);
 
   const handlePublish = () => {
     setIsPublishing(true);
-    
+
     // Simulate publishing delay
     setTimeout(() => {
       const publishedMSME: PublishedMSME = {
@@ -51,7 +64,9 @@ export function PublishModal({ isOpen, onOpenChange, assessment, formData, onPub
               <CheckCircle2 className="h-8 w-8 text-success" />
             </div>
             <div className="space-y-2">
-              <h2 className="text-lg font-semibold">Published Successfully! 🎉</h2>
+              <h2 className="text-lg font-semibold">
+                Published Successfully! 🎉
+              </h2>
               <p className="text-sm text-muted-foreground">
                 Your credit profile is now visible to banks and lenders
               </p>
@@ -78,31 +93,53 @@ export function PublishModal({ isOpen, onOpenChange, assessment, formData, onPub
             <h4 className="font-semibold text-sm">What will be published</h4>
             <div className="grid grid-cols-2 gap-4 p-4 bg-secondary/5 rounded-lg border">
               <div>
-                <p className="text-xs text-muted-foreground mb-1">Business Name</p>
-                <p className="font-semibold text-sm">{formData.businessName || "Not provided"}</p>
+                <p className="text-xs text-muted-foreground mb-1">
+                  Business Name
+                </p>
+                <p className="font-semibold text-sm">
+                  {formData.businessName || "Not provided"}
+                </p>
               </div>
               <div>
-                <p className="text-xs text-muted-foreground mb-1">Business Type</p>
-                <p className="font-semibold text-sm">{formData.businessType || "Not provided"}</p>
+                <p className="text-xs text-muted-foreground mb-1">
+                  Business Type
+                </p>
+                <p className="font-semibold text-sm">
+                  {formData.businessType || "Not provided"}
+                </p>
               </div>
               <div>
-                <p className="text-xs text-muted-foreground mb-1">Credit Score</p>
-                <p className="font-semibold text-sm text-primary">{assessment.creditScore}/900</p>
+                <p className="text-xs text-muted-foreground mb-1">
+                  Credit Score
+                </p>
+                <p className="font-semibold text-sm text-primary">
+                  {assessment.creditScore}/900
+                </p>
               </div>
               <div>
                 <p className="text-xs text-muted-foreground mb-1">Risk Level</p>
-                <p className="font-semibold text-sm capitalize">{assessment.riskLevel.replace("-", " ")}</p>
+                <p className="font-semibold text-sm capitalize">
+                  {assessment.riskLevel.replace("-", " ")}
+                </p>
               </div>
               {formData.loanAmount && (
                 <div>
-                  <p className="text-xs text-muted-foreground mb-1">Loan Amount Requested</p>
-                  <p className="font-semibold text-sm">₹{formData.loanAmount.toLocaleString()}</p>
+                  <p className="text-xs text-muted-foreground mb-1">
+                    Loan Amount Requested
+                  </p>
+                  <p className="font-semibold text-sm">
+                    ₹{formData.loanAmount.toLocaleString()}
+                  </p>
                 </div>
               )}
               {formData.annualRevenue && (
                 <div>
-                  <p className="text-xs text-muted-foreground mb-1">Annual Revenue</p>
-                  <p className="font-semibold text-sm">₹{formData.annualRevenue.toLocaleString()}</p>
+                  <p className="text-xs text-muted-foreground mb-1">
+                    Annual Revenue
+                  </p>
+                  <p className="font-semibold text-sm">
+                    ₹{formData.annualRevenue.toLocaleString()}
+                  </p>
                 </div>
               )}
             </div>
@@ -118,7 +155,10 @@ export function PublishModal({ isOpen, onOpenChange, assessment, formData, onPub
                 </div>
                 <div className="flex-1">
                   <p className="text-sm font-medium">Banks & Lenders (NBFC)</p>
-                  <p className="text-xs text-muted-foreground">Can review your score, loan amount needed, and AI recommendations</p>
+                  <p className="text-xs text-muted-foreground">
+                    Can review your score, loan amount needed, and AI
+                    recommendations
+                  </p>
                 </div>
               </div>
               <div className="flex gap-3 p-3 bg-purple-50 dark:bg-purple-950/20 border border-purple-200 dark:border-purple-800 rounded-lg">
@@ -126,8 +166,12 @@ export function PublishModal({ isOpen, onOpenChange, assessment, formData, onPub
                   🏛️
                 </div>
                 <div className="flex-1">
-                  <p className="text-sm font-medium">Government (Policy Makers)</p>
-                  <p className="text-xs text-muted-foreground">Use aggregate data to design better schemes and policies</p>
+                  <p className="text-sm font-medium">
+                    Government (Policy Makers)
+                  </p>
+                  <p className="text-xs text-muted-foreground">
+                    Use aggregate data to design better schemes and policies
+                  </p>
                 </div>
               </div>
             </div>
@@ -137,16 +181,25 @@ export function PublishModal({ isOpen, onOpenChange, assessment, formData, onPub
           <Alert className="bg-info/10 border-info/30">
             <AlertCircle className="h-4 w-4 text-info" />
             <AlertDescription className="text-xs">
-              Your personal contact details and bank statements are NOT shared. Only the credit assessment and business metrics are visible.
+              Your personal contact details and bank statements are NOT shared.
+              Only the credit assessment and business metrics are visible.
             </AlertDescription>
           </Alert>
         </div>
 
         <DialogFooter className="gap-2 sm:gap-0">
-          <Button variant="outline" onClick={() => onOpenChange(false)} disabled={isPublishing}>
+          <Button
+            variant="outline"
+            onClick={() => onOpenChange(false)}
+            disabled={isPublishing}
+          >
             Cancel
           </Button>
-          <Button onClick={handlePublish} disabled={isPublishing} className="gap-2">
+          <Button
+            onClick={handlePublish}
+            disabled={isPublishing}
+            className="gap-2"
+          >
             <Send className="h-4 w-4" />
             {isPublishing ? "Publishing..." : "Publish Now"}
           </Button>
