@@ -158,6 +158,21 @@ export default function LenderDashboard() {
     [msmesList]
   );
 
+  const actionStats = useMemo(
+    () => ({
+      approved: lenderActions.filter((a) => a.action === "approve").length,
+      reviewed: lenderActions.filter((a) => a.action === "review").length,
+      declined: lenderActions.filter((a) => a.action === "decline").length,
+    }),
+    [lenderActions]
+  );
+
+  const handleActionTaken = () => {
+    // Reload actions from localStorage
+    const actions = localStorage.getItem("lenderActions");
+    setLenderActions(actions ? JSON.parse(actions) : []);
+  };
+
   const getRiskColor = (risk: string) => {
     const colors: Record<string, string> = {
       "very-low": "bg-success text-success-foreground",
