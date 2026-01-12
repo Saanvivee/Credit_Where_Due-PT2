@@ -13,6 +13,7 @@ import { Progress } from "@/components/ui/progress";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { AlertCircle, CheckCircle2, TrendingUp, Target } from "lucide-react";
 import { FileUpload } from "@/components/FileUpload";
+import { UserDashboard } from "@/components/UserDashboard";
 import { generateCreditAssessment } from "@/services/ai";
 import { validateMSMEData, hasMinimumDataForAssessment } from "@/services/validation";
 import type { MSMEData, CreditAssessment } from "@shared/types";
