@@ -39,22 +39,43 @@ export default function Index() {
           </div>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" className="text-base h-12" onClick={() => handleRoleSelect("msme")}>
-              I'm a Borrower <ArrowRight className="ml-2 h-5 w-5" />
+            <Button 
+              size="lg" 
+              className="text-base h-12 bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white font-semibold shadow-lg" 
+              onClick={() => handleRoleSelect("msme")}
+            >
+              🧑‍💼 I'm a Borrower <ArrowRight className="ml-2 h-5 w-5" />
             </Button>
-            <Button size="lg" variant="outline" className="text-base h-12" onClick={() => handleRoleSelect("lender")}>
-              I'm a Lender <ArrowRight className="ml-2 h-5 w-5" />
+            <Button 
+              size="lg" 
+              className="text-base h-12 bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white font-semibold shadow-lg" 
+              onClick={() => handleRoleSelect("lender")}
+            >
+              🏦 I'm a Lender <ArrowRight className="ml-2 h-5 w-5" />
             </Button>
-            <Button size="lg" variant="secondary" className="text-base h-12" onClick={() => handleRoleSelect("policymaker")}>
-              I'm a Policymaker <ArrowRight className="ml-2 h-5 w-5" />
+            <Button 
+              size="lg" 
+              className="text-base h-12 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white font-semibold shadow-lg" 
+              onClick={() => handleRoleSelect("policymaker")}
+            >
+              📊 I'm a Policymaker <ArrowRight className="ml-2 h-5 w-5" />
             </Button>
           </div>
 
           <div className="flex flex-col sm:flex-row gap-2 justify-center pt-4 border-t">
-            <Button variant="ghost" onClick={() => navigate("/login")}>
+            <Button 
+              variant="outline" 
+              size="lg"
+              className="text-base font-semibold border-2 border-primary text-primary hover:bg-primary hover:text-white"
+              onClick={() => navigate("/login")}
+            >
               Already have an account? Log In
             </Button>
-            <Button variant="ghost" onClick={() => navigate("/signup")}>
+            <Button 
+              size="lg"
+              className="text-base font-semibold bg-accent hover:bg-accent/90 text-accent-foreground shadow-md"
+              onClick={() => navigate("/signup")}
+            >
               Create an Account
             </Button>
           </div>
@@ -286,10 +307,18 @@ export default function Index() {
             Choose your role and start leveraging AI-powered credit assessment today
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" className="text-base h-12" onClick={() => handleRoleSelect("msme")}>
+            <Button 
+              size="lg" 
+              className="text-base h-12 bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white font-semibold shadow-lg"
+              onClick={() => handleRoleSelect("msme")}
+            >
               Get Your Credit Score
             </Button>
-            <Button size="lg" variant="outline" className="text-base h-12" onClick={() => handleRoleSelect("lender")}>
+            <Button 
+              size="lg" 
+              className="text-base h-12 bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white font-semibold shadow-lg"
+              onClick={() => handleRoleSelect("lender")}
+            >
               Explore MSMEs
             </Button>
           </div>

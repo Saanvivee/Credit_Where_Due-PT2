@@ -21,8 +21,29 @@ import {
   AlertTriangle,
   Download,
   Sparkles,
+  TrendingUp,
+  Users,
+  PieChart as PieChartIcon,
+  Activity,
 } from "lucide-react";
 import { UserDashboard } from "@/components/UserDashboard";
+import {
+  BarChart,
+  Bar,
+  PieChart,
+  Pie,
+  Cell,
+  LineChart,
+  Line,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  Legend,
+  ResponsiveContainer,
+  ScatterChart,
+  Scatter,
+} from "recharts";
 import {
   generateCreditAssessment,
   generateAggregatedInsights,
@@ -637,138 +658,381 @@ function InsightsSection({ insights }: InsightsSectionProps) {
     insights.distributionByRisk["very-low"] +
     insights.distributionByRisk["low"];
 
+  // Prepare data for charts
+  const riskDistributionData = [
+    {
+      name: "Very Low",
+      value: insights.distributionByRisk["very-low"],
+      fill: "#22c55e",
+    },
+    { name: "Low", value: insights.distributionByRisk["low"], fill: "#06b6d4" },
+    {
+      name: "Medium",
+      value: insights.distributionByRisk["medium"],
+      fill: "#eab308",
+    },
+    { name: "High", value: insights.distributionByRisk["high"], fill: "#f97316" },
+    {
+      name: "Very High",
+      value: insights.distributionByRisk["very-high"],
+      fill: "#ef4444",
+    },
+  ];
+
+  const sectorData = Object.entries(insights.distributionBySector).map(
+    ([name, value]) => ({
+      name: name.charAt(0).toUpperCase() + name.slice(1),
+      value: value,
+    }),
+  );
+
+  const districtData = Object.entries(insights.distributionByDistrict)
+    .slice(0, 8)
+    .map(([name, value]) => ({
+      name: name.length > 10 ? name.substring(0, 10) + "..." : name,
+      value: value,
+    }));
+
+  const creditGapData = insights.creditGaps
+    .sort((a, b) => b.gap - a.gap)
+    .slice(0, 5)
+    .map((gap) => ({
+      sector: gap.sector,
+      gap: gap.gap,
+      fill: "#f97316",
+    }));
+
   return (
     <div className="space-y-6">
       <Alert>
         <BarChart3 className="h-4 w-4" />
         <AlertDescription>
-          Key insights derived from aggregated MSME assessment data for
-          strategic policy making and resource allocation.
+          <div className="flex items-center gap-2">
+            <Sparkles className="h-4 w-4" />
+            AI-Generated insights derived from aggregated MSME assessment data
+            for strategic policy making
+          </div>
         </AlertDescription>
       </Alert>
 
-      <div className="space-y-4">
+      {/* Key Metrics Row */}
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         <Card>
-          <CardHeader>
-            <CardTitle>Key Findings</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-3">
-            <div className="flex gap-3 p-3 bg-success/5 border border-success/20 rounded-lg">
-              <span className="text-success text-xl">✓</span>
-              <div className="text-sm">
-                <p className="font-semibold">
-                  Strong Performers: {lowRiskCount} MSMEs
-                </p>
-                <p className="text-muted-foreground">
-                  ({((lowRiskCount / insights.totalMSMEs) * 100).toFixed(1)}% of
-                  ecosystem)
-                </p>
-              </div>
-            </div>
-
-            <div className="flex gap-3 p-3 bg-warning/5 border border-warning/20 rounded-lg">
-              <span className="text-warning text-xl">⚠</span>
-              <div className="text-sm">
-                <p className="font-semibold">At-Risk MSMEs: {highRiskCount}</p>
-                <p className="text-muted-foreground">
-                  ({((highRiskCount / insights.totalMSMEs) * 100).toFixed(1)}%
-                  of ecosystem)
-                </p>
-              </div>
-            </div>
-
-            <div className="flex gap-3 p-3 bg-info/5 border border-info/20 rounded-lg">
-              <span className="text-info text-xl">ℹ</span>
-              <div className="text-sm">
-                <p className="font-semibold">
-                  Average Credit Score: {insights.averageCreditScore}
-                </p>
-                <p className="text-muted-foreground">
-                  Target is 600 for healthy ecosystem
-                </p>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardTitle>Policy Recommendations</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-3">
-            <div className="space-y-2">
-              <p className="font-semibold text-sm">
-                Based on current MSME health metrics:
-              </p>
-              <ul className="space-y-2 text-sm text-muted-foreground">
-                <li className="flex gap-2">
-                  <span className="text-primary flex-shrink-0">→</span>
-                  <span>
-                    Increase government-backed subsidy programs to strengthen
-                    credit profile of at-risk MSMEs
-                  </span>
-                </li>
-                <li className="flex gap-2">
-                  <span className="text-primary flex-shrink-0">→</span>
-                  <span>
-                    Launch targeted training for sectors with identified credit
-                    gaps ({insights.creditGaps[0]?.sector})
-                  </span>
-                </li>
-                <li className="flex gap-2">
-                  <span className="text-primary flex-shrink-0">→</span>
-                  <span>
-                    Incentivize lenders to partner on schemes targeting
-                    medium-risk MSMEs
-                  </span>
-                </li>
-                <li className="flex gap-2">
-                  <span className="text-primary flex-shrink-0">→</span>
-                  <span>
-                    Focus infrastructure development in underserving geographic
-                    regions
-                  </span>
-                </li>
-              </ul>
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardTitle>Ecosystem Health Score</CardTitle>
-            <CardDescription>
-              Overall assessment of MSME credit ecosystem
-            </CardDescription>
+          <CardHeader className="pb-3">
+            <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
+              <Users className="h-4 w-4" />
+              Strong Performers
+            </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="space-y-4">
-              <div>
-                <div className="flex justify-between mb-2">
-                  <span className="text-sm font-medium">Overall Health</span>
-                  <span className="text-sm font-bold">
-                    {Math.round((insights.averageCreditScore / 900) * 100)}%
-                  </span>
-                </div>
-                <div className="w-full bg-secondary/20 rounded-full h-3">
-                  <div
-                    className="bg-primary h-3 rounded-full transition-all"
-                    style={{
-                      width: `${(insights.averageCreditScore / 900) * 100}%`,
-                    }}
-                  ></div>
-                </div>
-              </div>
-              <p className="text-sm text-muted-foreground">
-                The ecosystem is performing at{" "}
-                {Math.round((insights.averageCreditScore / 900) * 100)}% of
-                optimal health. Continue monitoring and refining policies to
-                improve MSME credit access.
-              </p>
+            <div className="text-3xl font-bold text-success">{lowRiskCount}</div>
+            <p className="text-xs text-muted-foreground mt-1">
+              {((lowRiskCount / insights.totalMSMEs) * 100).toFixed(1)}% of
+              ecosystem
+            </p>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader className="pb-3">
+            <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
+              <AlertTriangle className="h-4 w-4" />
+              At-Risk MSMEs
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-3xl font-bold text-destructive">
+              {highRiskCount}
             </div>
+            <p className="text-xs text-muted-foreground mt-1">
+              {((highRiskCount / insights.totalMSMEs) * 100).toFixed(1)}% of
+              ecosystem
+            </p>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader className="pb-3">
+            <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
+              <TrendingUp className="h-4 w-4" />
+              Avg Credit Score
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-3xl font-bold text-primary">
+              {insights.averageCreditScore}
+            </div>
+            <p className="text-xs text-muted-foreground mt-1">out of 900</p>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader className="pb-3">
+            <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
+              <Target className="h-4 w-4" />
+              Credit Gaps
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-3xl font-bold text-warning">
+              {insights.creditGaps.length}
+            </div>
+            <p className="text-xs text-muted-foreground mt-1">sectors affected</p>
           </CardContent>
         </Card>
       </div>
+
+      {/* Charts Grid */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {/* Risk Distribution Pie Chart */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <PieChartIcon className="h-5 w-5" />
+              Risk Distribution
+            </CardTitle>
+            <CardDescription>
+              Breakdown of MSMEs by credit risk level
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <ResponsiveContainer width="100%" height={300}>
+              <PieChart>
+                <Pie
+                  data={riskDistributionData}
+                  cx="50%"
+                  cy="50%"
+                  labelLine={false}
+                  label={({ name, value }) =>
+                    `${name}: ${value} (${((value / insights.totalMSMEs) * 100).toFixed(1)}%)`
+                  }
+                  outerRadius={80}
+                  fill="#8884d8"
+                  dataKey="value"
+                >
+                  {riskDistributionData.map((entry, index) => (
+                    <Cell key={`cell-${index}`} fill={entry.fill} />
+                  ))}
+                </Pie>
+                <Tooltip
+                  formatter={(value) => [
+                    value,
+                    `${((value / insights.totalMSMEs) * 100).toFixed(1)}%`,
+                  ]}
+                />
+              </PieChart>
+            </ResponsiveContainer>
+          </CardContent>
+        </Card>
+
+        {/* Sector Distribution Bar Chart */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <BarChart3 className="h-5 w-5" />
+              MSMEs by Sector
+            </CardTitle>
+            <CardDescription>Distribution across business sectors</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <ResponsiveContainer width="100%" height={300}>
+              <BarChart
+                data={sectorData}
+                margin={{ top: 20, right: 30, left: 0, bottom: 60 }}
+              >
+                <CartesianGrid strokeDasharray="3 3" />
+                <XAxis
+                  dataKey="name"
+                  angle={-45}
+                  textAnchor="end"
+                  height={100}
+                  interval={0}
+                  tick={{ fontSize: 12 }}
+                />
+                <YAxis />
+                <Tooltip />
+                <Bar dataKey="value" fill="#3b82f6" />
+              </BarChart>
+            </ResponsiveContainer>
+          </CardContent>
+        </Card>
+
+        {/* Credit Gaps Bar Chart */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <TrendingDown className="h-5 w-5" />
+              Top Credit Gaps
+            </CardTitle>
+            <CardDescription>
+              Sectors requiring policy intervention
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <ResponsiveContainer width="100%" height={300}>
+              <BarChart
+                data={creditGapData}
+                layout="vertical"
+                margin={{ top: 5, right: 30, left: 150, bottom: 5 }}
+              >
+                <CartesianGrid strokeDasharray="3 3" />
+                <XAxis type="number" />
+                <YAxis dataKey="sector" type="category" tick={{ fontSize: 12 }} />
+                <Tooltip />
+                <Bar dataKey="gap" fill="#f97316" />
+              </BarChart>
+            </ResponsiveContainer>
+          </CardContent>
+        </Card>
+
+        {/* Geographic Distribution */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <MapPin className="h-5 w-5" />
+              Top Districts
+            </CardTitle>
+            <CardDescription>MSME concentration by location</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <ResponsiveContainer width="100%" height={300}>
+              <BarChart
+                data={districtData}
+                margin={{ top: 20, right: 30, left: 0, bottom: 60 }}
+              >
+                <CartesianGrid strokeDasharray="3 3" />
+                <XAxis
+                  dataKey="name"
+                  angle={-45}
+                  textAnchor="end"
+                  height={100}
+                  interval={0}
+                  tick={{ fontSize: 12 }}
+                />
+                <YAxis />
+                <Tooltip />
+                <Bar dataKey="value" fill="#06b6d4" />
+              </BarChart>
+            </ResponsiveContainer>
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* Key Findings Card */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <Activity className="h-5 w-5" />
+            AI-Generated Key Findings
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-3">
+          <div className="flex gap-3 p-3 bg-success/5 border border-success/20 rounded-lg">
+            <span className="text-success text-xl flex-shrink-0">✓</span>
+            <div className="text-sm">
+              <p className="font-semibold">Healthy Ecosystem Base</p>
+              <p className="text-muted-foreground">
+                {lowRiskCount} MSMEs are performing well with low credit risk,
+                indicating a stable foundation for economic growth.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex gap-3 p-3 bg-warning/5 border border-warning/20 rounded-lg">
+            <span className="text-warning text-xl flex-shrink-0">⚠</span>
+            <div className="text-sm">
+              <p className="font-semibold">
+                Intervention Required: {highRiskCount} At-Risk MSMEs
+              </p>
+              <p className="text-muted-foreground">
+                Implement targeted support programs to strengthen credit profiles
+                and prevent business failures.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex gap-3 p-3 bg-info/5 border border-info/20 rounded-lg">
+            <span className="text-info text-xl flex-shrink-0">ℹ</span>
+            <div className="text-sm">
+              <p className="font-semibold">
+                Top Priority Sectors: {insights.creditGaps.slice(0, 2).map((g) => g.sector).join(", ")}
+              </p>
+              <p className="text-muted-foreground">
+                Focus government schemes on these sectors to maximize impact and
+                economic development.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex gap-3 p-3 bg-primary/5 border border-primary/20 rounded-lg">
+            <span className="text-primary text-xl flex-shrink-0">→</span>
+            <div className="text-sm">
+              <p className="font-semibold">Ecosystem Health: Good</p>
+              <p className="text-muted-foreground">
+                Average credit score of {insights.averageCreditScore}/900 shows
+                positive momentum. Maintain current policies while targeting
+                improvement areas.
+              </p>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Policy Recommendations */}
+      <Card>
+        <CardHeader>
+          <CardTitle>Recommended Policy Actions</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-3">
+          <div className="space-y-2">
+            <div className="flex gap-3 p-3 bg-primary/5 rounded-lg">
+              <span className="text-primary font-bold flex-shrink-0">1.</span>
+              <div className="text-sm">
+                <p className="font-semibold">Subsidy Programs for At-Risk MSMEs</p>
+                <p className="text-muted-foreground">
+                  Allocate funds to strengthen credit profiles of the{" "}
+                  {highRiskCount} high-risk businesses.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex gap-3 p-3 bg-primary/5 rounded-lg">
+              <span className="text-primary font-bold flex-shrink-0">2.</span>
+              <div className="text-sm">
+                <p className="font-semibold">
+                  Sector-Specific Training Initiatives
+                </p>
+                <p className="text-muted-foreground">
+                  Launch capacity-building programs for{" "}
+                  {insights.creditGaps[0]?.sector} and
+                  {insights.creditGaps[1]?.sector}.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex gap-3 p-3 bg-primary/5 rounded-lg">
+              <span className="text-primary font-bold flex-shrink-0">3.</span>
+              <div className="text-sm">
+                <p className="font-semibold">Lender Partnership Schemes</p>
+                <p className="text-muted-foreground">
+                  Incentivize banks to target medium-risk MSMEs with special
+                  rates and terms.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex gap-3 p-3 bg-primary/5 rounded-lg">
+              <span className="text-primary font-bold flex-shrink-0">4.</span>
+              <div className="text-sm">
+                <p className="font-semibold">Regional Development Focus</p>
+                <p className="text-muted-foreground">
+                  Strengthen MSME ecosystems in underperforming districts.
+                </p>
+              </div>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
     </div>
   );
 }

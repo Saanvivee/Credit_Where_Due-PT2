@@ -82,6 +82,7 @@ export const signUp = async (
   email: string,
   password: string,
   role?: string,
+  rememberMe: boolean = false,
 ): Promise<{ success: boolean; user?: AuthUser; error?: string }> => {
   // Validate email
   if (!validateEmail(email)) {
@@ -126,6 +127,12 @@ export const signUp = async (
   localStorage.setItem("authUsers", JSON.stringify(users));
   localStorage.setItem("authCredentials", JSON.stringify(credentials));
   localStorage.setItem("currentAuthUser", JSON.stringify(newUser));
+  
+  // Set remember me flag
+  if (rememberMe) {
+    localStorage.setItem("rememberMe", "true");
+    localStorage.setItem("rememberMeEmail", email);
+  }
 
   return { success: true, user: newUser };
 };
@@ -133,6 +140,7 @@ export const signUp = async (
 export const logIn = async (
   email: string,
   password: string,
+  rememberMe: boolean = false,
 ): Promise<{ success: boolean; user?: AuthUser; error?: string }> => {
   // Validate email format
   if (!validateEmail(email)) {
@@ -160,6 +168,13 @@ export const logIn = async (
   }
 
   localStorage.setItem("currentAuthUser", JSON.stringify(user));
+  
+  // Set remember me flag
+  if (rememberMe) {
+    localStorage.setItem("rememberMe", "true");
+    localStorage.setItem("rememberMeEmail", email);
+  }
+  
   return { success: true, user };
 };
 
@@ -174,4 +189,17 @@ export const getCurrentUser = (): AuthUser | null => {
 
 export const isAuthenticated = (): boolean => {
   return getCurrentUser() !== null;
+};
+
+export const getRememberedEmail = (): string | null => {
+  return localStorage.getItem("rememberMeEmail");
+};
+
+export const isRememberMeEnabled = (): boolean => {
+  return localStorage.getItem("rememberMe") === "true";
+};
+
+export const clearRememberMe = (): void => {
+  localStorage.removeItem("rememberMe");
+  localStorage.removeItem("rememberMeEmail");
 };

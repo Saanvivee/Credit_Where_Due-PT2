@@ -7,95 +7,102 @@
 
 @layer base {
   /**
-   * Tailwind CSS theme
+   * Professional Banking & Government Theme
+   * Tailwind CSS theme with banking/government focused colors
    * tailwind.config.ts expects the following color variables to be expressed as HSL values.
-   * A different format will require also updating the theme in tailwind.config.ts.
   */
   :root {
-    /* Light mode */
-    --background: 0 0% 100%;
-    --foreground: 213 19% 18%;
+    /* Light mode - Banking Professional */
+    --background: 0 0% 98%;
+    --foreground: 220 15% 15%;
 
     --card: 0 0% 100%;
-    --card-foreground: 213 19% 18%;
+    --card-foreground: 220 15% 15%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 213 19% 18%;
+    --popover-foreground: 220 15% 15%;
 
-    /* Modern primary color - vibrant blue */
-    --primary: 217 100% 50%;
+    /* Deep Professional Blue - Banking Trust */
+    --primary: 220 45% 35%;
     --primary-foreground: 0 0% 100%;
 
-    /* Modern secondary - cool slate */
-    --secondary: 213 13% 47%;
+    /* Professional Teal - Government */
+    --secondary: 189 35% 42%;
     --secondary-foreground: 0 0% 100%;
 
-    --muted: 213 11% 85%;
-    --muted-foreground: 213 10% 40%;
+    --muted: 220 13% 85%;
+    --muted-foreground: 220 12% 40%;
 
-    /* Accent - vibrant teal */
-    --accent: 175 100% 45%;
-    --accent-foreground: 0 0% 100%;
+    /* Professional Gold Accent - Prestige */
+    --accent: 38 95% 50%;
+    --accent-foreground: 220 15% 15%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 213 15% 90%;
-    --input: 213 14% 94%;
-    --ring: 217 100% 50%;
+    --border: 220 15% 88%;
+    --input: 220 14% 93%;
+    --ring: 220 45% 40%;
 
-    /* Success color */
-    --success: 142 71% 45%;
+    /* Success color - Professional Green */
+    --success: 142 61% 40%;
     --success-foreground: 0 0% 100%;
 
-    /* Warning color */
-    --warning: 38 92% 50%;
+    /* Warning color - Professional Orange */
+    --warning: 35 95% 50%;
     --warning-foreground: 0 0% 100%;
 
-    /* Info color */
-    --info: 217 100% 50%;
+    /* Info color - Professional Blue */
+    --info: 220 45% 40%;
     --info-foreground: 0 0% 100%;
 
-    --radius: 0.625rem;
+    --radius: 0.5rem;
   }
 
   .dark {
-    --background: 213 19% 11%;
-    --foreground: 213 14% 91%;
+    /* Dark mode - Government Professional */
+    --background: 220 20% 10%;
+    --foreground: 0 0% 95%;
 
-    --card: 213 20% 15%;
-    --card-foreground: 213 14% 91%;
+    --card: 220 18% 18%;
+    --card-foreground: 0 0% 95%;
 
-    --popover: 213 20% 15%;
-    --popover-foreground: 213 14% 91%;
+    --popover: 220 18% 18%;
+    --popover-foreground: 0 0% 95%;
 
-    --primary: 217 100% 60%;
-    --primary-foreground: 213 19% 11%;
+    /* Lighter Professional Blue for Dark Mode */
+    --primary: 220 50% 50%;
+    --primary-foreground: 220 20% 10%;
 
-    --secondary: 213 13% 57%;
-    --secondary-foreground: 213 19% 11%;
+    /* Lighter Professional Teal */
+    --secondary: 189 40% 55%;
+    --secondary-foreground: 220 20% 10%;
 
-    --muted: 213 13% 30%;
-    --muted-foreground: 213 10% 70%;
+    --muted: 220 15% 35%;
+    --muted-foreground: 0 0% 75%;
 
-    --accent: 175 100% 50%;
-    --accent-foreground: 213 19% 11%;
+    /* Gold Accent - Still Professional */
+    --accent: 38 95% 55%;
+    --accent-foreground: 220 20% 10%;
 
     --destructive: 0 72% 50%;
-    --destructive-foreground: 213 19% 11%;
+    --destructive-foreground: 220 20% 10%;
 
-    --border: 213 15% 25%;
-    --input: 213 14% 20%;
-    --ring: 217 100% 55%;
+    --border: 220 15% 28%;
+    --input: 220 15% 22%;
+    --ring: 220 50% 50%;
 
-    --success: 142 71% 55%;
-    --success-foreground: 213 19% 11%;
+    /* Success color - Dark Professional Green */
+    --success: 142 61% 50%;
+    --success-foreground: 220 20% 10%;
 
-    --warning: 38 92% 55%;
-    --warning-foreground: 213 19% 11%;
+    /* Warning color - Dark Professional Orange */
+    --warning: 35 95% 55%;
+    --warning-foreground: 220 20% 10%;
 
-    --info: 217 100% 55%;
-    --info-foreground: 213 19% 11%;
+    /* Info color - Dark Professional Blue */
+    --info: 220 50% 50%;
+    --info-foreground: 220 20% 10%;
   }
 }
 
@@ -117,5 +124,57 @@
   code {
     overflow-x: auto;
     white-space: pre;
+  }
+
+  /* High Contrast Mode */
+  :root.high-contrast {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 0%;
+    --primary: 220 100% 20%;
+    --secondary: 189 100% 30%;
+    --accent: 38 100% 40%;
+    --muted: 0 0% 70%;
+    --muted-foreground: 0 0% 0%;
+    --border: 0 0% 0%;
+  }
+
+  :root.dark.high-contrast {
+    --background: 0 0% 0%;
+    --foreground: 0 0% 100%;
+    --primary: 220 100% 80%;
+    --secondary: 189 100% 75%;
+    --accent: 38 100% 70%;
+    --muted: 0 0% 40%;
+    --muted-foreground: 0 0% 100%;
+    --border: 0 0% 100%;
+  }
+
+  /* Font Size Adjustments */
+  :root.font-size-large {
+    font-size: 112.5%;
+  }
+
+  :root.font-size-xlarge {
+    font-size: 125%;
+  }
+
+  /* Reduced Motion */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  :root.reduced-motion,
+  :root.reduced-motion *,
+  :root.reduced-motion *::before,
+  :root.reduced-motion *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

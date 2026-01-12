@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
+import { Checkbox } from "@/components/ui/checkbox";
 import { validateEmail, validatePasswordStrength, signUp } from "@/services/auth";
 import { AlertCircle, CheckCircle2, Eye, EyeOff, Zap } from "lucide-react";
 
@@ -19,6 +20,9 @@ export default function SignUp() {
   const [selectedRole, setSelectedRole] = useState<"msme" | "lender" | "policymaker" | "">("");
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
+  const [rememberMe, setRememberMe] = useState(false);
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
   // Pre-select role if coming from homepage
   useEffect(() => {
@@ -27,8 +31,6 @@ export default function SignUp() {
       setSelectedRole(state.role as "msme" | "lender" | "policymaker");
     }
   }, [location]);
-  const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
 
   const passwordStrength = validatePasswordStrength(password);
   const emailValid = !email || validateEmail(email);
@@ -80,7 +82,7 @@ export default function SignUp() {
 
     setLoading(true);
     try {
-      const result = await signUp(email, password, selectedRole);
+      const result = await signUp(email, password, selectedRole, rememberMe);
       if (result.success) {
         navigate(`/${selectedRole}`);
       } else {
@@ -218,6 +220,19 @@ export default function SignUp() {
                       <AlertDescription>{error}</AlertDescription>
                     </Alert>
                   )}
+
+                  {/* Remember Me Checkbox */}
+                  <div className="flex items-center gap-2">
+                    <Checkbox
+                      id="remember"
+                      checked={rememberMe}
+                      onCheckedChange={(checked) => setRememberMe(checked as boolean)}
+                      disabled={loading}
+                    />
+                    <Label htmlFor="remember" className="text-sm font-medium cursor-pointer">
+                      Remember me
+                    </Label>
+                  </div>
 
                   {/* Sign Up Button */}
                   <Button

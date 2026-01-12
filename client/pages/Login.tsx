@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Layout } from "@/components/Layout";
 import { Button } from "@/components/ui/button";
@@ -6,7 +6,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { validateEmail, logIn } from "@/services/auth";
+import { Checkbox } from "@/components/ui/checkbox";
+import { validateEmail, logIn, getRememberedEmail, isRememberMeEnabled } from "@/services/auth";
 import { AlertCircle, CheckCircle2, Eye, EyeOff, LogIn } from "lucide-react";
 
 export default function Login() {
@@ -14,8 +15,18 @@ export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const [rememberMe, setRememberMe] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+
+  // Load remembered email on mount
+  useEffect(() => {
+    const rememberedEmail = getRememberedEmail();
+    if (rememberedEmail && isRememberMeEnabled()) {
+      setEmail(rememberedEmail);
+      setRememberMe(true);
+    }
+  }, []);
 
   const emailValid = !email || validateEmail(email);
 
@@ -36,7 +47,7 @@ export default function Login() {
 
     setLoading(true);
     try {
-      const result = await logIn(email, password);
+      const result = await logIn(email, password, rememberMe);
       if (result.success && result.user) {
         navigate(`/${result.user.role || "/"}`);
       } else {
@@ -134,6 +145,19 @@ export default function Login() {
                     <AlertDescription>{error}</AlertDescription>
                   </Alert>
                 )}
+
+                {/* Remember Me Checkbox */}
+                <div className="flex items-center gap-2">
+                  <Checkbox
+                    id="remember"
+                    checked={rememberMe}
+                    onCheckedChange={(checked) => setRememberMe(checked as boolean)}
+                    disabled={loading}
+                  />
+                  <Label htmlFor="remember" className="text-sm font-medium cursor-pointer">
+                    Remember me
+                  </Label>
+                </div>
 
                 {/* Login Button */}
                 <Button

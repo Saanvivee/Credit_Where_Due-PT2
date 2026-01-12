@@ -1,9 +1,28 @@
 import React from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useRole } from "@/hooks/useRole";
+import { useTheme } from "@/hooks/useTheme";
+import { useAccessibility } from "@/hooks/useAccessibility";
 import type { UserRole } from "@shared/types";
 import { Button } from "@/components/ui/button";
-import { LogOut, Home } from "lucide-react";
+import {
+  LogOut,
+  Home,
+  Moon,
+  Sun,
+  Type,
+  Contrast,
+  Accessibility,
+  MoreVertical,
+} from "lucide-react";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { Chatbot } from "@/components/Chatbot";
 
 const ROLE_INFO: Record<UserRole, { label: string; icon: string }> = {
@@ -18,6 +37,8 @@ interface LayoutProps {
 
 export function Layout({ children }: LayoutProps) {
   const { role, clearRole } = useRole();
+  const { theme, toggleTheme, mounted } = useTheme();
+  const { settings, toggleFontSize, toggleHighContrast, toggleReducedMotion, mounted: a11yMounted } = useAccessibility();
   const navigate = useNavigate();
 
   const handleLogout = () => {
@@ -41,7 +62,98 @@ export function Layout({ children }: LayoutProps) {
             </Link>
 
             {/* Nav Links and User Info */}
-            <div className="flex items-center gap-6">
+            <div className="flex items-center gap-2">
+              {/* Theme Toggle */}
+              {mounted && (
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={toggleTheme}
+                  title={theme === "light" ? "Switch to dark mode" : "Switch to light mode"}
+                  className="relative"
+                >
+                  {theme === "light" ? (
+                    <Moon className="h-5 w-5 text-muted-foreground hover:text-foreground" />
+                  ) : (
+                    <Sun className="h-5 w-5 text-muted-foreground hover:text-foreground" />
+                  )}
+                </Button>
+              )}
+
+              {/* Accessibility Menu */}
+              {a11yMounted && (
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      title="Accessibility options"
+                      className="relative"
+                    >
+                      <Accessibility className="h-5 w-5 text-muted-foreground hover:text-foreground" />
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="end" className="w-56">
+                    <DropdownMenuLabel className="flex items-center gap-2">
+                      <Accessibility className="h-4 w-4" />
+                      Accessibility
+                    </DropdownMenuLabel>
+                    <DropdownMenuSeparator />
+
+                    {/* Font Size */}
+                    <DropdownMenuItem onClick={toggleFontSize} className="flex items-center gap-2">
+                      <Type className="h-4 w-4" />
+                      <div className="flex-1">
+                        <p className="text-sm font-medium">Text Size</p>
+                        <p className="text-xs text-muted-foreground">
+                          {settings.fontSize === "normal"
+                            ? "Normal"
+                            : settings.fontSize === "large"
+                              ? "Large"
+                              : "Extra Large"}
+                        </p>
+                      </div>
+                    </DropdownMenuItem>
+
+                    {/* High Contrast */}
+                    <DropdownMenuItem
+                      onClick={toggleHighContrast}
+                      className="flex items-center gap-2"
+                    >
+                      <Contrast className="h-4 w-4" />
+                      <div className="flex-1">
+                        <p className="text-sm font-medium">High Contrast</p>
+                        <p className="text-xs text-muted-foreground">
+                          {settings.highContrast ? "Enabled" : "Disabled"}
+                        </p>
+                      </div>
+                    </DropdownMenuItem>
+
+                    {/* Reduced Motion */}
+                    <DropdownMenuItem
+                      onClick={toggleReducedMotion}
+                      className="flex items-center gap-2"
+                    >
+                      <svg
+                        className="h-4 w-4"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                      >
+                        <path d="M13 2H3v18h10M17 2v18M21 2h-4v18h4" />
+                      </svg>
+                      <div className="flex-1">
+                        <p className="text-sm font-medium">Reduced Motion</p>
+                        <p className="text-xs text-muted-foreground">
+                          {settings.reducedMotion ? "Enabled" : "Disabled"}
+                        </p>
+                      </div>
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              )}
+
               {role && (
                 <div className="hidden sm:flex items-center gap-2 px-3 py-1 rounded-lg bg-accent/10 text-accent-foreground">
                   <span className="text-sm font-medium">
