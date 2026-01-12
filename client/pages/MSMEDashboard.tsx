@@ -496,10 +496,28 @@ export default function MSMEDashboard() {
 
           {/* Assessment Tab */}
           <TabsContent value="assessment" className="space-y-6 mt-6">
-            {assessment && <MSMEAssessmentView assessment={assessment} formData={formData} />}
+            {assessment && (
+              <MSMEAssessmentView
+                assessment={assessment}
+                formData={formData}
+                isPublished={isPublished}
+                onPublishClick={() => setIsPublishModalOpen(true)}
+              />
+            )}
           </TabsContent>
         </Tabs>
       </div>
+
+      {/* Publish Modal */}
+      {assessment && (
+        <PublishModal
+          isOpen={isPublishModalOpen}
+          onOpenChange={setIsPublishModalOpen}
+          assessment={assessment}
+          formData={formData}
+          onPublish={handlePublish}
+        />
+      )}
     </Layout>
   );
 }
@@ -507,9 +525,11 @@ export default function MSMEDashboard() {
 interface MSMEAssessmentViewProps {
   assessment: CreditAssessment;
   formData: Partial<MSMEData>;
+  isPublished: boolean;
+  onPublishClick: () => void;
 }
 
-function MSMEAssessmentView({ assessment, formData }: MSMEAssessmentViewProps) {
+function MSMEAssessmentView({ assessment, formData, isPublished, onPublishClick }: MSMEAssessmentViewProps) {
   const getRiskColor = (risk: string) => {
     const colors: Record<string, string> = {
       "very-low": "bg-success text-success-foreground",
