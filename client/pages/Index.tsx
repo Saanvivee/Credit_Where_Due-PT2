@@ -18,8 +18,8 @@ export default function Index() {
   }, [role, navigate]);
 
   const handleRoleSelect = (selectedRole: "msme" | "lender" | "policymaker") => {
-    switchRole(selectedRole);
-    navigate(`/${selectedRole}`);
+    // Redirect to signup to create account or login first
+    navigate("/signup", { state: { role: selectedRole } });
   };
 
   return (
@@ -29,10 +29,12 @@ export default function Index() {
         <section className="space-y-8 text-center">
           <div className="space-y-4">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight">
-              <span className="text-primary">AI-Powered</span> Credit Assessment Platform
+              <span className="text-primary">Credit Where Due</span>
+              <br />
+              AI Powered Platform
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
-              Unified platform connecting MSMEs, lenders, and policymakers through intelligent credit scoring and risk assessment
+              Fair credit decisions for all MSMEs
             </p>
           </div>
 
@@ -45,6 +47,15 @@ export default function Index() {
             </Button>
             <Button size="lg" variant="secondary" className="text-base h-12" onClick={() => handleRoleSelect("policymaker")}>
               I'm a Policymaker <ArrowRight className="ml-2 h-5 w-5" />
+            </Button>
+          </div>
+
+          <div className="flex flex-col sm:flex-row gap-2 justify-center pt-4 border-t">
+            <Button variant="ghost" onClick={() => navigate("/login")}>
+              Already have an account? Log In
+            </Button>
+            <Button variant="ghost" onClick={() => navigate("/signup")}>
+              Create an Account
             </Button>
           </div>
 
@@ -282,6 +293,80 @@ export default function Index() {
               Explore MSMEs
             </Button>
           </div>
+        </section>
+
+        {/* About the Founder Section */}
+        <section className="space-y-8">
+          <div className="text-center space-y-2">
+            <h2 className="text-3xl md:text-4xl font-bold">About the Founder</h2>
+            <p className="text-muted-foreground">Meet the vision behind Credit Where Due</p>
+          </div>
+
+          <Card className="overflow-hidden border-2 border-primary/20">
+            <CardContent className="p-0">
+              <div className="grid md:grid-cols-3 gap-8 p-8 items-center">
+                {/* Profile Image Section */}
+                <div className="md:col-span-1 flex justify-center">
+                  <div className="w-48 h-48 rounded-2xl bg-gradient-to-br from-primary/20 to-primary/5 border-2 border-primary/20 flex items-center justify-center overflow-hidden">
+                    <img
+                      src="/saanvi-profile.jpg"
+                      alt="Saanvi Vasdev"
+                      className="w-full h-full object-cover"
+                      style={{ objectPosition: "center 15%", scale: "1.3" }}
+                    />
+                  </div>
+                </div>
+
+                {/* Bio Section */}
+                <div className="md:col-span-2 space-y-4">
+                  <div>
+                    <h3 className="text-2xl font-bold text-foreground">Saanvi Vasdev</h3>
+                    <p className="text-sm text-primary font-medium">Founder & CEO</p>
+                  </div>
+
+                  <p className="text-muted-foreground leading-relaxed">
+                    A multidisciplinary innovator currently studying at IGDTUW, Saanvi is passionate about democratizing financial access and leveraging technology to solve real-world problems. As a national basketball player with an athlete's mindset, she brings discipline and strategic thinking to the fintech space.
+                  </p>
+
+                  <p className="text-muted-foreground leading-relaxed">
+                    Saanvi's achievements include being a WGYP and CSIR semi-finalist, serving as Economics Society Head at Amity Noida, and acting as a Student Ambassador for Delhi AI Grind. With a keen interest in machine learning and deep learning, she is actively exploring quantitative finance and building innovative solutions to bridge the credit gap for MSMEs.
+                  </p>
+
+                  <p className="text-muted-foreground leading-relaxed">
+                    Beyond Credit Where Due, she is developing <span className="font-semibold text-foreground">Kreed</span>, a mental wellness and well-being application designed by and for young people, demonstrating her commitment to solving problems that matter.
+                  </p>
+
+                  {/* Contact Details */}
+                  <div className="space-y-2 pt-4 border-t">
+                    <p className="text-sm">
+                      <span className="font-semibold text-foreground">Education:</span>{" "}
+                      <span className="text-muted-foreground">IGDTUW</span>
+                    </p>
+                    <p className="text-sm">
+                      <span className="font-semibold text-foreground">Email:</span>{" "}
+                      <a
+                        href="mailto:saanvivasdev@gmail.com"
+                        className="text-primary hover:underline"
+                      >
+                        saanvivasdev@gmail.com
+                      </a>
+                    </p>
+                    <p className="text-sm">
+                      <span className="font-semibold text-foreground">LinkedIn:</span>{" "}
+                      <a
+                        href="https://www.linkedin.com/in/saanvivasdev/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-primary hover:underline"
+                      >
+                        View Profile
+                      </a>
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
         </section>
       </div>
     </Layout>

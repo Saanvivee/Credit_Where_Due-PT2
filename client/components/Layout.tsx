@@ -4,6 +4,7 @@ import { useRole } from "@/hooks/useRole";
 import type { UserRole } from "@shared/types";
 import { Button } from "@/components/ui/button";
 import { LogOut, Home } from "lucide-react";
+import { Chatbot } from "@/components/Chatbot";
 
 const ROLE_INFO: Record<UserRole, { label: string; icon: string }> = {
   msme: { label: "Borrower", icon: "🧑‍💼" },
@@ -32,10 +33,10 @@ export function Layout({ children }: LayoutProps) {
           <div className="flex h-16 items-center justify-between">
             {/* Logo and Title */}
             <Link to={role ? `/${role}` : "/"} className="flex items-center gap-2">
-              <div className="text-2xl font-bold text-primary">💰</div>
+              <div className="text-2xl font-bold text-primary">⚖️</div>
               <div>
-                <div className="text-lg font-bold text-foreground">LoanAI</div>
-                <div className="text-xs text-muted-foreground">Credit & Lending Platform</div>
+                <div className="text-lg font-bold text-foreground">CREDIT WHERE DUE</div>
+                <div className="text-xs text-muted-foreground">Fair Credit Assessment for All</div>
               </div>
             </Link>
 
@@ -102,6 +103,9 @@ export function Layout({ children }: LayoutProps) {
           </div>
         </div>
       </footer>
+
+      {/* Chatbot */}
+      <Chatbot />
     </div>
   );
 }

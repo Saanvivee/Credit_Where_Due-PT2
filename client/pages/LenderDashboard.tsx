@@ -526,6 +526,12 @@ export default function LenderDashboard() {
                             onClick={(e) => {
                               e.stopPropagation();
                               setSelectedMSME(msme);
+                              const analysis = document.querySelector(
+                                '[value="analysis"]',
+                              ) as HTMLElement;
+                              setTimeout(() => {
+                                analysis?.click();
+                              }, 0);
                             }}
                             className="w-full"
                           >
