@@ -110,7 +110,7 @@ export default function LenderDashboard() {
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [lenderActions, setLenderActions] = useState<any[]>([]);
 
-  // Load published MSMEs from localStorage
+  // Load published MSMEs and actions from localStorage
   useEffect(() => {
     const publishedMSMEs = localStorage.getItem("publishedMSMEs");
     const published = publishedMSMEs ? JSON.parse(publishedMSMEs) : [];
@@ -125,6 +125,10 @@ export default function LenderDashboard() {
 
     // Combine mock data with published MSMEs
     setMsmesList([...publishedFormatted, ...MOCK_MSMES_WITH_ASSESSMENTS]);
+
+    // Load lender actions
+    const actions = localStorage.getItem("lenderActions");
+    setLenderActions(actions ? JSON.parse(actions) : []);
   }, []);
 
   const filteredMSMEs = useMemo(() => {
