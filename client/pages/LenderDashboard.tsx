@@ -422,7 +422,13 @@ export default function LenderDashboard() {
 
           {/* Analysis Tab */}
           <TabsContent value="analysis" className="space-y-6 mt-6">
-            {selectedMSME && <LenderAnalysisView msme={selectedMSME} allMSMEs={msmesList} />}
+            {selectedMSME && (
+              <LenderAnalysisView
+                msme={selectedMSME}
+                allMSMEs={msmesList}
+                onActionTaken={handleActionTaken}
+              />
+            )}
           </TabsContent>
         </Tabs>
       </div>
