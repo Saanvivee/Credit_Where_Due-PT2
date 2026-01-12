@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo, useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useRole } from "@/hooks/useRole";
 import { Layout } from "@/components/Layout";
@@ -7,10 +7,10 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
-import { BarChart3, TrendingDown, MapPin, Target, AlertTriangle, Download } from "lucide-react";
+import { BarChart3, TrendingDown, MapPin, Target, AlertTriangle, Download, Sparkles } from "lucide-react";
 import { UserDashboard } from "@/components/UserDashboard";
 import { generateCreditAssessment, generateAggregatedInsights } from "@/services/ai";
-import type { CreditAssessment, MSMEData, AggregatedInsight } from "@shared/types";
+import type { CreditAssessment, MSMEData, AggregatedInsight, PublishedMSME } from "@shared/types";
 
 // Mock MSME data for demo purposes
 const MOCK_MSMES: Array<{ data: Partial<MSMEData>; assessment: CreditAssessment }> = [
