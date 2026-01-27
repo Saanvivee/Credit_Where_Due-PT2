@@ -1,0 +1,180 @@
+/** @import must precede all other statements */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /**
+   * Professional Banking & Government Theme
+   * Tailwind CSS theme with banking/government focused colors
+   * tailwind.config.ts expects the following color variables to be expressed as HSL values.
+  */
+  :root {
+    /* Light mode - Banking Professional */
+    --background: 0 0% 98%;
+    --foreground: 220 15% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 15% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 15% 15%;
+
+    /* Deep Professional Blue - Banking Trust */
+    --primary: 220 45% 35%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Professional Teal - Government */
+    --secondary: 189 35% 42%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 220 13% 85%;
+    --muted-foreground: 220 12% 40%;
+
+    /* Professional Gold Accent - Prestige */
+    --accent: 38 95% 50%;
+    --accent-foreground: 220 15% 15%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 15% 88%;
+    --input: 220 14% 93%;
+    --ring: 220 45% 40%;
+
+    /* Success color - Professional Green */
+    --success: 142 61% 40%;
+    --success-foreground: 0 0% 100%;
+
+    /* Warning color - Professional Orange */
+    --warning: 35 95% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    /* Info color - Professional Blue */
+    --info: 220 45% 40%;
+    --info-foreground: 0 0% 100%;
+
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    /* Dark mode - Government Professional */
+    --background: 220 20% 10%;
+    --foreground: 0 0% 95%;
+
+    --card: 220 18% 18%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 220 18% 18%;
+    --popover-foreground: 0 0% 95%;
+
+    /* Lighter Professional Blue for Dark Mode */
+    --primary: 220 50% 50%;
+    --primary-foreground: 220 20% 10%;
+
+    /* Lighter Professional Teal */
+    --secondary: 189 40% 55%;
+    --secondary-foreground: 220 20% 10%;
+
+    --muted: 220 15% 35%;
+    --muted-foreground: 0 0% 75%;
+
+    /* Gold Accent - Still Professional */
+    --accent: 38 95% 55%;
+    --accent-foreground: 220 20% 10%;
+
+    --destructive: 0 72% 50%;
+    --destructive-foreground: 220 20% 10%;
+
+    --border: 220 15% 28%;
+    --input: 220 15% 22%;
+    --ring: 220 50% 50%;
+
+    /* Success color - Dark Professional Green */
+    --success: 142 61% 50%;
+    --success-foreground: 220 20% 10%;
+
+    /* Warning color - Dark Professional Orange */
+    --warning: 35 95% 55%;
+    --warning-foreground: 220 20% 10%;
+
+    /* Info color - Dark Professional Blue */
+    --info: 220 50% 50%;
+    --info-foreground: 220 20% 10%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  :where(p, span, li, h1, h2, h3, h4, h5, h6, a, button, label, td, th) {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  pre,
+  code {
+    overflow-x: auto;
+    white-space: pre;
+  }
+
+  /* High Contrast Mode */
+  :root.high-contrast {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 0%;
+    --primary: 220 100% 20%;
+    --secondary: 189 100% 30%;
+    --accent: 38 100% 40%;
+    --muted: 0 0% 70%;
+    --muted-foreground: 0 0% 0%;
+    --border: 0 0% 0%;
+  }
+
+  :root.dark.high-contrast {
+    --background: 0 0% 0%;
+    --foreground: 0 0% 100%;
+    --primary: 220 100% 80%;
+    --secondary: 189 100% 75%;
+    --accent: 38 100% 70%;
+    --muted: 0 0% 40%;
+    --muted-foreground: 0 0% 100%;
+    --border: 0 0% 100%;
+  }
+
+  /* Font Size Adjustments */
+  :root.font-size-large {
+    font-size: 112.5%;
+  }
+
+  :root.font-size-xlarge {
+    font-size: 125%;
+  }
+
+  /* Reduced Motion */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  :root.reduced-motion,
+  :root.reduced-motion *,
+  :root.reduced-motion *::before,
+  :root.reduced-motion *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
